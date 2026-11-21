@@ -1,89 +1,85 @@
-# Vision-Based Constellation Detection and Recognition
+# Fully Local Vision-Based Constellation Detection and Recognition
 
-A research project for detecting stars in night-sky images and, in later phases, recognizing constellation patterns from visual evidence. The project does not use GPS, compass, gyroscope, or other device sensors to identify a constellation.
+A **100% local, offline, sensor-free** computer-vision research project for detecting stars in night-sky photographs and recognizing constellation patterns using classical computer vision, geometric pattern matching, a local astronomical reference catalogue, and optional feasibility-gated lightweight machine learning. All processing runs locally on Windows CPU hardware without cloud computing, hosted services, or device sensors (GPS, compass, gyroscope, orientation).
 
 ## Project status
 
-**Phase 1 is complete. Phase 2, PyTorch-based star detection, has not started.**
+- **Phase 1 is complete (frozen baseline):** Traditional CV detectors (`global_threshold`, `CV2_AdaptiveTopHat`, `CV3_MultiScaleDoG`), NMS, SNR diagnostics, prediction CSV export, diagnostic plots, and unit tests.
+- **Phase 2 infrastructure is ready locally (`main` @ `2fa1e13`):** WCS/annotation/split-audit modules, Hungarian matching evaluation (`matching.py`), compact `StarCenterUNetMini` CPU scaffolding, run artifact packaging, and the local ZTF + Gaia DR3 pilot dataset (`ds01-v1.0`). Next: Core A improved classical CV detection + local CPU feasibility benchmark (`scikit-learn` / PyTorch CPU remain optional and gated by measured results).
+- **Phase 3 target scope:** Local offline catalogue + geometric constellation recognition initially targeting **10 constellations** (Orion, Ursa Major, Ursa Minor, Cassiopeia, Cygnus, Lyra, Aquila, Scorpius, Leo, Taurus) via an extensible architecture (all 88 IAU constellations are not yet claimed).
+- **Phases 3–5 (Geometric Recognition, Robustness, Local Offline Application):** Planned (see [DEVELOPMENT_ROADMAP.md](docs/context/DEVELOPMENT_ROADMAP.md)).
 
-The completed Phase 1 implementation is the traditional computer-vision baseline. It must remain available for comparison with future models. Constellation recognition, hybrid integration, and the local upload application are planned for later phases and are not implemented yet.
-
-## Phase 1 baseline
-
-The reusable Python package provides:
-
-- Image loading, validation, grayscale conversion, and Gaussian smoothing.
-- Global-threshold, adaptive top-hat, and multi-scale Difference-of-Gaussians star detectors.
-- Non-maximum suppression and star coordinate extraction.
-- Detector comparison, signal-to-noise diagnostics, runtime measurements, CSV prediction export, and visualization overlays.
-- Unit tests for the image, detection, evaluation, export, and visualization code.
-
-The demo compares detector outputs. The downloaded sample images do not include verified star-level annotations, so the project does **not** report detection precision, recall, or F1 yet. CSV files contain predictions only; they are not ground truth.
+The downloaded Phase 1 ESA/Hubble sample images do not include verified star-level annotations, so CSV files under `outputs/predictions/` contain unverified predictions only—never ground truth. Supervised Phase 2 benchmarks use verified WCS/Gaia annotations (`ds01-v1.0` stored locally under `data/`).
 
 ## Repository layout
 
 ```text
+docs/
+  ENVIRONMENT.md                     # Reproducible local Windows CPU setup (venv/)
+  context/                           # Authoritative scope, RQs, roadmap, architecture & ADRs
 notebooks/
-  phase1_traditional_cv_demo.ipynb  # Runs the Phase 1 detector comparison
+  phase1_traditional_cv_demo.ipynb   # Runs the frozen Phase 1 detector comparison
+  experiments/
+    phase2_pytorch_star_detection.ipynb
 scripts/
-  download_phase1_samples.py        # Optional ESA/Hubble sample downloader
+  download_phase1_samples.py         # Optional ESA/Hubble sample downloader
+  prepare_phase2_pilot_dataset.py    # Offline local builder for ds01-v1.0 (ZTF + Gaia DR3)
 src/constellation_detection/
-  config.py                         # Configurable project, data, and output paths
-  image/                            # Image loading and preprocessing
-  detection/                        # Shared NMS and traditional detectors
-  evaluation/                       # Detector comparison and prediction exports
-  visualization/                    # Diagnostic overlays
-tests/                              # Automated tests
+  config.py                          # Configurable project, data, and output paths
+  artifacts/                         # Checksums, CPU parity verification & run packaging
+  runtime/                           # Deterministic seeding & CPU/CUDA device probes
+  image/                             # Image loading and preprocessing
+  datasets/                          # FITS WCS projection, verified annotations, split audit
+  detection/                         # Shared NMS, frozen Phase 1 CV, optional PyTorch CPU DL
+  training/                          # Optional CPU/GPU training scaffolding & losses
+  evaluation/                        # Comparison, diagnostics, CSV export, Hungarian matching
+  visualization/                     # Phase 1 and Phase 2 headless diagnostic overlays
+tests/                               # Automated offline unit & regression suite
 ```
 
-Datasets and generated results are local artifacts and are excluded from Git. The optional sample downloader puts images in `data/raw/`; the demo writes predictions and visualizations under `outputs/`.
+Datasets and generated results are local artifacts and are excluded from Git (`data/`, `outputs/`).
 
-## Local setup
+## Local CPU setup (`venv/`)
 
-Use Python 3.10 or newer:
+Use Python 3.10 or newer (verified locally on Windows 11 with Python `3.13.17`, Core i3-8130U, `8 GB` RAM):
 
 ```bash
-python -m venv .venv
+python -m venv venv
 ```
 
-Activate the environment, then install the package and development tools:
+Activate the environment, then install the local CPU dependencies (see [docs/ENVIRONMENT.md](docs/ENVIRONMENT.md) and [requirements-local-cpu.txt](requirements-local-cpu.txt)):
 
-```bash
+```powershell
 # Windows PowerShell
-.\.venv\Scripts\Activate.ps1
-
-# macOS / Linux
-source .venv/bin/activate
-
-python -m pip install -e ".[dev]"
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements-local-cpu.txt
 ```
 
-To prepare the optional sample images:
+*(Future optional dependencies—`scikit-learn` for optional classical ML benchmarks and `streamlit` for the Phase 5 local offline UI—are not yet installed and require approval before adding.)*
+
+To prepare the optional Phase 1 sample images or open `notebooks/phase1_traditional_cv_demo.ipynb`:
 
 ```bash
 python scripts/download_phase1_samples.py
 ```
 
-Open `notebooks/phase1_traditional_cv_demo.ipynb` from the repository root to run the detector comparison. If no sample images are present, the notebook uses a seeded synthetic starfield for a demonstration; this synthetic image is not ground truth and must not be used to claim real-image detection accuracy.
+If no sample images are present, the Phase 1 demo falls back to a seeded synthetic starfield for demonstration; synthetic images are never used to claim real-image accuracy.
 
 Run the local checks with:
 
 ```bash
-python -m pytest
-python -m ruff check .
+venv\Scripts\python.exe -m pytest -q
+venv\Scripts\ruff.exe check .
 ```
 
-## Google Colab
+## Historical / Deprecated Cloud Notes
 
-`requirements-colab.txt` installs the local package without replacing Colab's preinstalled PyTorch/CUDA stack.
-
-For Phase 2, install the optional PyTorch development dependencies locally with `python -m pip install -e ".[dl,dev]"`, or use the Colab setup above.
+Under `ADR-017` (`Fully Local Policy`), **Google Colab, cloud GPU training, Google Drive dependencies, cloud storage, and hosted inference are excluded** from the project. Legacy [requirements-colab.txt](requirements-colab.txt) and [docs/LOCAL_COLAB_WORKFLOW.md](docs/LOCAL_COLAB_WORKFLOW.md) are retained strictly as deprecated historical artifacts (`ADR-010` Superseded).
 
 ## Research rules
 
-- Keep Phase 1 detector behavior and results as the comparison baseline.
-- Keep detector/model predictions separate from independently verified annotations.
-- Do not fabricate labels or use predictions as ground truth.
-- Record experiment settings and random seeds; keep training, validation, and test data separated.
-- Use PyTorch for new deep-learning work. TensorFlow/Keras comparisons are out of scope.
-- Recognition and constellation matching are future work; detector outputs alone do not identify a constellation.
+- Operate 100% locally and offline during normal application execution; exclude GPS, compass, gyroscope, and device orientation sensors (`ADR-001`).
+- Keep frozen Phase 1 CV baseline behavior unchanged for fair comparison (`ADR-005`).
+- Keep detector/model predictions strictly separate from verified ground-truth annotations (`ADR-008`).
+- Record experiment settings, random seeds, CPU runtime, and peak RAM; keep train/val/test splits strictly disjoint by sky field/session.
+- Treat classical CV + geometric constellation matching as the primary recognition architecture; adopt optional lightweight ML / PyTorch CPU (`ADR-003`) only if justified by verified local feasibility and performance results.

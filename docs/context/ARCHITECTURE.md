@@ -1,23 +1,22 @@
-# System Architecture — Vision-Based Constellation Detection and Recognition
+# System Architecture — Fully Local Vision-Based Constellation Detection and Recognition
 
-> **Last Updated:** 2026-11-21  
-> **Repository Baseline:** `constellation-detection v0.1.0` (`main` @ `71bc41b`)  
-> **Project Title:** Vision-Based Constellation Detection and Recognition Using Hybrid Computer Vision and Deep Learning
+> **Last Updated:** 2026-11-22  
+> **Repository Baseline:** `constellation-detection v0.1.0` (`main` @ `2fa1e13`)  
+> **Project Title:** Fully Local Vision-Based Constellation Detection and Recognition Using Computer Vision, Geometric Pattern Matching, and Lightweight Machine Learning
 
 ---
 
 ## 1. Document Purpose & Source Authority
 
-This document is the permanent, repository-resident technical architecture reference for the project. It eliminates reliance on prior AI conversation transcripts by consolidating verified code facts, planning specifications, and documented discrepancies into a single authoritative reference.
+This document is the permanent, repository-resident technical architecture reference for the project. It consolidates verified code facts, approved Fully Local specifications, and historical provenance into a single authoritative reference.
 
 ### Source Priority Hierarchy
 When interpreting or extending the architecture, sources are weighed strictly in the following order:
-1. **Actual existing implementation:** [src/constellation_detection/](../../src/constellation_detection/__init__.py), [tests/](../../tests/__init__.py), [scripts/](../../scripts/download_phase1_samples.py), [pyproject.toml](../../pyproject.toml), [requirements-colab.txt](../../requirements-colab.txt), [notebooks/phase1_traditional_cv_demo.ipynb](../../notebooks/phase1_traditional_cv_demo.ipynb).
-2. **Latest approved project brief:** `project-brief_v2.md` *(currently stored externally in `d:\potential captone\project-brief_v2.md`; not yet tracked in Git)*.
-3. **Earlier project brief (historical reference only):** `project-brief.md` *(stored externally in `d:\potential captone\project-brief.md`)*.
-4. **Existing repository policy, README, and legacy notebooks:** [README.md](../../README.md), [AGENTS.md](../../AGENTS.md), and external Colab/reference notebooks (`01_Project_Initialization_and_CV_Detectors.ipynb`, `constellation-extraction.ipynb`, `combined-deep-learning-notebook.ipynb`).
-5. **Task 01 Complete Project Intelligence Audit** (verified on `2026-11-21`).
-6. **Explicitly approved new decisions:** None approved post-audit; all open design questions remain marked as unresolved in [DECISIONS.md](./DECISIONS.md).
+1. **Actual existing implementation:** [src/constellation_detection/](../../src/constellation_detection/__init__.py), [tests/](../../tests/__init__.py), [scripts/](../../scripts/prepare_phase2_pilot_dataset.py), [pyproject.toml](../../pyproject.toml), [requirements-local-cpu.txt](../../requirements-local-cpu.txt), [notebooks/phase1_traditional_cv_demo.ipynb](../../notebooks/phase1_traditional_cv_demo.ipynb).
+2. **Approved Fully Local Direction (`2026-11-22`, `ADR-017`):** [PROJECT_SCOPE.md](./PROJECT_SCOPE.md), [RESEARCH_QUESTIONS.md](./RESEARCH_QUESTIONS.md), [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md), and [DECISIONS.md](./DECISIONS.md).
+3. **Prior project briefs (historical planning context only):** `project-brief_v2.md` *(superseded on cloud/mandatory-DL assumptions by `ADR-017`)* and `project-brief.md` *(superseded)*.
+4. **Repository policy & legacy notebooks:** [README.md](../../README.md), [AGENTS.md](../../AGENTS.md), and external reference notebooks (`01_Project_Initialization_and_CV_Detectors.ipynb`, `constellation-extraction.ipynb`, `combined-deep-learning-notebook.ipynb`).
+5. **Audit baseline:** Complete Repository Intelligence Audit + Local CPU Environment Baseline ([ENVIRONMENT.md](../ENVIRONMENT.md)).
 
 ### Status Tag Legend
 - **`[IMPLEMENTED]`** — Verified present in active tracked code and executed locally.
@@ -39,43 +38,42 @@ The project investigates a **purely vision-based** system that detects stars in 
 
 ## 3. Research Objectives
 
-Mapped from `project-brief_v2.md` §2 to implementation phase and verified repository status:
+Aligned with [PROJECT_SCOPE.md](./PROJECT_SCOPE.md) and `ADR-017`:
 
-| ID | Research Objective (`project-brief_v2.md` §2) | Target Phase | Current Status |
+| ID | Approved Research Objective (`2026-11-22`) | Target Phase | Current Status |
 |---|---|---|---|
-| **RO1** | Develop an image-processing pipeline for enhancing night-sky photographs | Phase 1 | `[IMPLEMENTED]` (grayscale + Gaussian blur + Top-Hat background suppression; CLAHE excluded per [ADR-006](./DECISIONS.md#adr-006-reject-clahe-in-phase-1-top-hat-preprocessing)) |
-| **RO2** | Detect individual stars and estimate their image coordinates | Phases 1 & 2 | `[IMPLEMENTED]` Phase 1 traditional CV baselines; `[PROPOSED]` Phase 2 PyTorch DL detectors |
-| **RO3** | Develop custom deep learning models for star detection using PyTorch | Phase 2 | `[PROPOSED]` Not started |
-| **RO4** | Develop geometric and graph-based representations of star patterns | Phase 3 | `[PROPOSED]` Planned (naive distance graph in visualization only; not a recognizer) |
-| **RO5** | Investigate constellation recognition using astronomical reference catalogues | Phase 3 | `[PROPOSED]` Planned |
-| **RO6** | Compare traditional computer vision, deep learning, and hybrid approaches | Phases 2–4 | `[PROPOSED]` Phase 1 baseline recorded; supervised comparison blocked pending verified ground truth |
-| **RO7** | Evaluate recognition under different image conditions, including noise, rotation, scaling, and partial visibility | Phases 3–4 | `[PROPOSED]` Planned |
-| **RO8** | Develop a locally executable application for uploading images and visualizing recognition results | Phase 5 | `[PROPOSED]` Planned |
+| **RO1** | Preserve and benchmark the existing Phase 1 traditional CV detectors | Phase 1 | **`[IMPLEMENTED — FROZEN]`** Benchmarks recorded on 5 Hubble images & `ds01-v1.0` |
+| **RO2** | Develop an improved classical CV star detector | Phase 2 | **`[PROPOSED]`** Core A additive detector (preserving Phase 1) |
+| **RO3** | Develop scale-, rotation-, and translation-invariant geometric star-pattern descriptors and local offline reference data | Phase 3 | **`[PROPOSED]`** Mandatory core (`data/catalogs/`, initial 10 constellations) |
+| **RO4** | Implement and evaluate geometric constellation recognition with robust correspondence matching and unknown-pattern rejection | Phases 3–4 | **`[PROPOSED]`** Mandatory core |
+| **RO5** | Investigate lightweight CPU-compatible ML (classical ML and/or compact PyTorch CPU) only if justified by feasibility and performance | Phases 2–4 | **`[OPTIONAL / GATED]`** PyTorch CPU infra `[IMPLEMENTED]`; CPU feasibility benchmark `[PROPOSED]` |
+| **RO6** | Develop a fully local offline application | Phase 5 | **`[PROPOSED]`** Offline CPU upload & visualization UI |
 
 ---
 
 ## 4. Research Questions
 
-From `project-brief_v2.md` §5:
+Defined in full with required evidence gates in [RESEARCH_QUESTIONS.md](./RESEARCH_QUESTIONS.md):
 
-- **RQ1:** How effectively can traditional computer vision detect stars under different imaging conditions?
-- **RQ2:** Can custom deep learning models improve star detection compared with traditional image-processing techniques?
-- **RQ3:** Which geometric representations provide the most reliable constellation recognition?
-- **RQ4:** Does combining learned star detection with geometric matching improve recognition performance?
-- **RQ5:** How well does the system generalize from controlled astrophotography to ordinary smartphone photographs?
+- **RQ1:** How effectively do traditional and improved classical computer-vision star detectors perform across varying sky backgrounds, star brightnesses (including saturated guide stars), and noise levels when evaluated against verified astrometric ground truth?
+- **RQ2:** Which scale- and rotation-invariant geometric star-pattern representations (e.g., normalized triangle descriptors vs. geometric-hash quads) and correspondence verification schemes provide the highest constellation recognition accuracy and robustness to false stars and partial visibility?
+- **RQ3:** Can lightweight, CPU-feasible machine learning (tabular classical ML candidate filtering and/or compact PyTorch CPU models) measurably improve star detection or downstream constellation recognition over traditional CV within an `8 GB` CPU-only budget?
+- **RQ4:** How well does a fully local CV + geometric matching pipeline generalize from controlled astrophotography to noisy, wide-field, or partially occluded night-sky photographs under offline desktop execution?
 
 ---
 
 ## 5. Current Phase & Progressive Development Roadmap
 
-| Phase | Scope | Brief Status (`v2`) | Verified Repository Status |
+Full exit gates live in [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md):
+
+| Phase | Scope | Status (`main` @ `2fa1e13`) | Role in System |
 |---|---|---|---|
-| **Phase 0** | Literature review, dataset/catalogue identification, evaluation design, constellation selection | Completed | Documentation/literature tracking incomplete (`[DISCREPANCY]` noted in [research/INDEX.md](../../research/INDEX.md)) |
-| **Phase 1** | Traditional CV star detection, preprocessing, NMS, SNR diagnostics, CSV prediction export, visualization | Completed | **`[IMPLEMENTED]`** Modularized in `src/constellation_detection/`, 133 passing unit tests, clean Ruff checks |
-| **Phase 2** | PyTorch star detection (verified GT dataset prep, Colab GPU training, CPU inference, baseline comparison) | Not started (next) | **`[PROPOSED]`** Not started (`torch`/`torchvision` not installed locally; no DL modules in `src/`) |
-| **Phase 3** | Constellation recognition (catalogue ingestion, geometric/graph/learned matching) | Planned | **`[PROPOSED]`** Not started |
-| **Phase 4** | Hybrid CV + DL detection integration, partial & multi-constellation recognition, robustness experiments | Planned | **`[PROPOSED]`** Not started |
-| **Phase 5** | Local Python upload application, CPU optimization | Planned | **`[PROPOSED]`** Not started |
+| **Phase 0** | Literature review & legacy notebook audit | Completed | Preparation |
+| **Phase 1** | Traditional CV baseline (`CV1`, `CV2`, `CV3`, NMS, SNR, CSV, plots) | **`[IMPLEMENTED — FROZEN]`** | Preserved control baseline (`RO1`) |
+| **Phase 2** | Core A improved CV + verified GT benchmarking + Optional D CPU feasibility study | **`[IN PROGRESS — INFRA READY]`** | Local `ds01-v1.0` & PyTorch/matching infra built; Core A & CPU feasibility next |
+| **Phase 3** | Offline local catalogue (`data/catalogs/`) + Core B/C geometric recognition (10 initial constellations) | **`[PROPOSED]`** | Primary recognition core (`RO3–RO4`) |
+| **Phase 4** | Perturbation stress tests, multi-constellation wide-field & conditional Optional D integration | **`[PROPOSED]`** | Robustness & justified hybrid gating |
+| **Phase 5** | Fully local offline Python CPU UI application | **`[PROPOSED]`** | End-user offline deployment (`RO6`) |
 
 ---
 
@@ -86,56 +84,60 @@ Every active production, configuration, utility, notebook, and test artifact ver
 | Component / Module | Role | Key Public Symbols / Scope | Test Coverage |
 |---|---|---|---|
 | [src/constellation_detection/\_\_init\_\_.py](../../src/constellation_detection/__init__.py) | Package metadata | `__version__ = "0.1.0"` | Tested across suite |
-| [src/constellation_detection/config.py](../../src/constellation_detection/config.py) | Portable, OS-agnostic path resolution (`CONSTELLATION_PROJECT_ROOT`, `CONSTELLATION_DATA_DIR`, `CONSTELLATION_OUTPUT_DIR`) | `ProjectPaths`, `get_default_project_root()` | **No dedicated unit test file** (`[KNOWN GAP]`) |
-| [src/constellation_detection/image/io.py](../../src/constellation_detection/image/io.py) | OpenCV image loading & file validation | `load_image(path, grayscale=False)` | [tests/test_image_io.py](../../tests/test_image_io.py) |
+| [src/constellation_detection/config.py](../../src/constellation_detection/config.py) | Portable path resolution (`CONSTELLATION_*` env vars, JSON config) | `ProjectPaths`, `get_default_project_root()`, `is_colab_runtime()` | [tests/test_config.py](../../tests/test_config.py) |
+| [src/constellation_detection/runtime/](../../src/constellation_detection/runtime/__init__.py) | Deterministic seeding, env snapshots & CPU/device verification | `seed_everything()`, `resolve_device()`, `collect_env_snapshot()` | [tests/test_runtime.py](../../tests/test_runtime.py) |
+| [src/constellation_detection/artifacts/](../../src/constellation_detection/artifacts/__init__.py) | Atomic run bundles, SHA-256 checksums, `weights_only=True` CPU parity | `RunArtifactManager`, `load_weights_artifact()`, `verify_imported_bundle()` | [tests/test_artifacts.py](../../tests/test_artifacts.py) |
+| [src/constellation_detection/image/io.py](../../src/constellation_detection/image/io.py) | OpenCV image loading & file validation (`uint8` and raw image arrays) | `load_image(path, grayscale=False)` | [tests/test_image_io.py](../../tests/test_image_io.py) |
 | [src/constellation_detection/image/preprocessing.py](../../src/constellation_detection/image/preprocessing.py) | Grayscale conversion & Gaussian smoothing | `to_grayscale()`, `apply_gaussian_blur()`, `preprocess_image()` | [tests/test_preprocessing.py](../../tests/test_preprocessing.py) |
 | [src/constellation_detection/detection/nms.py](../../src/constellation_detection/detection/nms.py) | Vectorized spatial Non-Maximum Suppression via `cKDTree` | `fast_nms_stars(stars_list, min_dist_px=10.0, max_candidates=250)` | [tests/test_nms.py](../../tests/test_nms.py) |
-| [src/constellation_detection/detection/traditional/threshold.py](../../src/constellation_detection/detection/traditional/threshold.py) | CV1 Global Threshold detector baseline | `DETECTOR_NAME = "global_threshold"`, `detect_stars_global_threshold()` | [tests/test_threshold.py](../../tests/test_threshold.py) |
-| [src/constellation_detection/detection/traditional/tophat.py](../../src/constellation_detection/detection/traditional/tophat.py) | CV2 Adaptive Top-Hat detector baseline | `DETECTOR_NAME = "CV2_AdaptiveTopHat"`, `detect_stars_adaptive_tophat()` | [tests/test_tophat.py](../../tests/test_tophat.py) |
-| [src/constellation_detection/detection/traditional/dog.py](../../src/constellation_detection/detection/traditional/dog.py) | CV3 Multi-Scale DoG detector baseline | `DETECTOR_NAME = "CV3_MultiScaleDoG"`, `detect_stars_multiscale_dog()` | [tests/test_dog.py](../../tests/test_dog.py) |
+| [src/constellation_detection/detection/traditional/threshold.py](../../src/constellation_detection/detection/traditional/threshold.py) | CV1 Global Threshold detector baseline (`RO1`) | `DETECTOR_NAME = "global_threshold"`, `detect_stars_global_threshold()` | [tests/test_threshold.py](../../tests/test_threshold.py) |
+| [src/constellation_detection/detection/traditional/tophat.py](../../src/constellation_detection/detection/traditional/tophat.py) | CV2 Adaptive Top-Hat detector baseline (`RO1`) | `DETECTOR_NAME = "CV2_AdaptiveTopHat"`, `detect_stars_adaptive_tophat()` | [tests/test_tophat.py](../../tests/test_tophat.py) |
+| [src/constellation_detection/detection/traditional/dog.py](../../src/constellation_detection/detection/traditional/dog.py) | CV3 Multi-Scale DoG detector baseline (`RO1`) | `DETECTOR_NAME = "CV3_MultiScaleDoG"`, `detect_stars_multiscale_dog()` | [tests/test_dog.py](../../tests/test_dog.py) |
+| [src/constellation_detection/datasets/](../../src/constellation_detection/datasets/__init__.py) | FITS/TAN-SIP/TPV WCS projection, schema v1.0.0 GT validation, split leakage audit & `StarHeatmapDataset` | `TanSipWcs`, `validate_annotation_record()`, `verify_split_disjointness()`, `audit_pilot_dataset()`, `StarHeatmapDataset` | [tests/test_datasets.py](../../tests/test_datasets.py) |
+| [src/constellation_detection/detection/dl/](../../src/constellation_detection/detection/dl/__init__.py) | Optional compact PyTorch CPU architecture & tiled peak extractor (`RO5`) | `StarCenterUNetMini`, `build_model()`, `detect_stars_dl()`, `extract_peaks_from_heatmap()` | [tests/test_dl_pipeline.py](../../tests/test_dl_pipeline.py) |
+| [src/constellation_detection/training/](../../src/constellation_detection/training/__init__.py) | Optional CPU/deterministic PyTorch training engine & focal/offset loss (`RO5`) | `TrainingConfig`, `StarCenterLoss`, `run_training()` | [tests/test_dl_pipeline.py](../../tests/test_dl_pipeline.py) |
 | [src/constellation_detection/evaluation/diagnostics.py](../../src/constellation_detection/evaluation/diagnostics.py) | Ground-truth-free annulus SNR & summary helpers | `compute_star_annulus_snr()`, `summarize_detector_result()` | [tests/test_diagnostics.py](../../tests/test_diagnostics.py) |
 | [src/constellation_detection/evaluation/export.py](../../src/constellation_detection/evaluation/export.py) | Unverified prediction CSV serialization & schema loader | `PREDICTION_CSV_COLUMNS`, `build_image_output_stem()`, `export_predictions_csv()`, `load_predictions_csv()` | [tests/test_compare_and_export.py](../../tests/test_compare_and_export.py) |
 | [src/constellation_detection/evaluation/compare.py](../../src/constellation_detection/evaluation/compare.py) | Deterministic resizing, multi-detector execution, leaderboard aggregation | `resize_to_max_dim()`, `run_all_detectors()`, `evaluate_image_detectors()`, `build_detector_leaderboard()` | [tests/test_compare_and_export.py](../../tests/test_compare_and_export.py) |
-| [src/constellation_detection/visualization/overlays.py](../../src/constellation_detection/visualization/overlays.py) | Headless Agg 1×4 diagnostic panels & naive proximity overlay | `DETECTOR_COLORS`, `plot_detector_diagnostics()` | [tests/test_overlays.py](../../tests/test_overlays.py) |
-| [scripts/download_phase1_samples.py](../../scripts/download_phase1_samples.py) | Atomic CLI downloader for 5 ESA/Hubble sample images | `ESA_HUBBLE_SAMPLES`, `download_phase1_samples()` | [tests/test_download_samples.py](../../tests/test_download_samples.py) |
-| [notebooks/phase1_traditional_cv_demo.ipynb](../../notebooks/phase1_traditional_cv_demo.ipynb) | 4-cell executed Phase 1 benchmark/demo (with deterministic synthetic fallback) | Calls package APIs; writes gitignored `outputs/` | Executed locally (`133` tests pass in suite) |
+| [src/constellation_detection/evaluation/matching.py](../../src/constellation_detection/evaluation/matching.py) | Verified GT Hungarian one-to-one matching, PR-AUC, `saturated_recall`, val threshold sweep | `match_detections_to_ground_truth()`, `compute_average_precision()`, `select_best_threshold()`, `evaluate_phase1_baselines_on_manifest()` | [tests/test_matching.py](../../tests/test_matching.py) |
+| [src/constellation_detection/visualization/](../../src/constellation_detection/visualization/__init__.py) | Headless Agg Phase 1 1×4 CV panels & Phase 2 loss/GT-match overlays | `DETECTOR_COLORS`, `plot_detector_diagnostics()`, `plot_training_curves()`, `plot_star_detection_matches()` | [tests/test_overlays.py](../../tests/test_overlays.py), [tests/test_phase2_visualization.py](../../tests/test_phase2_visualization.py) |
+| [scripts/](../../scripts/prepare_phase2_pilot_dataset.py) | Phase 1 sample downloader & local offline `ds01-v1.0` ZTF+Gaia pilot builder | `download_phase1_samples()`, `prepare_phase2_pilot_dataset` | [tests/test_download_samples.py](../../tests/test_download_samples.py) |
+| [notebooks/phase1_traditional_cv_demo.ipynb](../../notebooks/phase1_traditional_cv_demo.ipynb) | 4-cell executed Phase 1 benchmark/demo (with deterministic synthetic fallback) | Calls package APIs; writes gitignored `outputs/` | Verified locally |
+| [notebooks/experiments/phase2_pytorch_star_detection.ipynb](../../notebooks/experiments/phase2_pytorch_star_detection.ipynb) | Thin orchestration notebook for Phase 1 GT baseline vs. optional `StarCenterUNetMini` | Calls `constellation_detection` (`RUN_TRAINING` dry-run verified) | AST/JSON validated (`main`) |
 
 ---
 
 ## 7. Proposed Components (`[PROPOSED — Phases 2–5]`)
 
-None of the modules below exist yet; all require dedicated branch development under [AGENTS.md](../../AGENTS.md) §4:
+All modules below remain **to be built** on a dedicated feature branch under [AGENTS.md](../../AGENTS.md) §9:
 
 | Proposed Module / Package | Target Phase | Intended Responsibility |
 |---|---|---|
-| `src/constellation_detection/evaluation/matching.py` | Pre-Phase 2 Gate | Ground-truth loading, Hungarian/nearest-neighbor matching (`distance <= tau`), Precision, Recall, F1, centroid RMSE/MAE |
-| `src/constellation_detection/datasets/` | Phase 2 | Image-level train/val/test split manifests, verified GT annotation loaders, WCS projection adapters, tiling, seeded PyTorch `Dataset`s |
-| `src/constellation_detection/detection/dl/` | Phase 2 | Compact PyTorch neural networks (U-Net / heatmap keypoint / patch refiner), training loops, `map_location="cpu"` checkpoint I/O & inference wrapper |
-| `src/constellation_detection/catalog/` | Phase 3 | Local astronomical star catalog loaders (e.g., Hipparcos / Yale BSC5) and IAU constellation boundary & canonical asterism definitions |
-| `src/constellation_detection/recognition/` | Phase 3 | Scale/rotation-invariant geometric descriptors, triangle/quad hashing, graph matching, RANSAC verification, single/multi-constellation scoring |
-| `src/constellation_detection/hybrid/` | Phase 4 | Fusion of CV bright-star recovery + PyTorch false-positive filtering / faint-star detection + Phase 3 constellation matching |
-| `src/constellation_detection/app/` (or Streamlit entrypoint) | Phase 5 | Local CPU upload interface, input validation, visual recognition & confidence overlay |
+| `src/constellation_detection/detection/traditional/` *(additive Core A module)* | Phase 2 (`RO2`) | Improved classical CV star detector: 2D sky background estimation, saturated guide-star recovery, PSF/roundness filtering, scale-aware NMS (preserving frozen Phase 1 detectors untouched). |
+| Optional CPU feasibility & classical ML refiner *(e.g. `detection/ml/`, gated)* | Phase 2 / 4 (`RO5`) | Local CPU timing/RAM benchmark comparing frozen CV, Core A CV, optional `scikit-learn` candidate classifier (future dependency), and existing `StarCenterUNetMini` CPU path. |
+| `src/constellation_detection/catalog/` + `data/catalogs/` | Phase 3 (`RO3`) | Offline local astronomical reference catalogue (Yale BSC5 / Hipparcos bright subset) + canonical IAU asterism edges for the **10 initial constellations** (extensible schema). |
+| `src/constellation_detection/recognition/` | Phases 3–4 (`RO3–RO4`) | Scale/rotation/chirality-invariant geometric star descriptors (triangles / quad hashes), `cKDTree` matching, similarity/RANSAC verification, calibrated confidence & `"Unknown / Low Confidence"` rejection. |
+| `src/constellation_detection/app/` | Phase 5 (`RO6`) | 100% offline local Python CPU UI (Streamlit candidate, future dependency) with upload validation, RAM caps, visual asterism overlay & local export. |
 
 ---
 
 ## 8. Full System Architecture
 
-The end-to-end architecture spans implemented Phase 1 detection stages and planned Phases 2–5 stages:
+The end-to-end architecture emphasizes **Traditional CV + Geometric Constellation Matching** locally on CPU, with **Optional Feasibility-Gated ML**:
 
 ```mermaid
 flowchart TD
-    A["Input Night-Sky Photograph (Astrophotography / Smartphone) [IMPLEMENTED: image.io]"] --> B["Working-Resolution Resize max_dim=800 & Validation [IMPLEMENTED: compare.py]"]
-    B --> C1["Phase 1 Traditional CV Path: Grayscale / Blur / Top-Hat / DoG [IMPLEMENTED]"]
-    B --> C2["Phase 2 PyTorch DL Path: Tiled Heatmap / Segmentation / Patch CNN [PROPOSED]"]
-    C1 --> D["Shared NMS & Sub-Pixel Star Coordinate Extraction: stars_xyf (N,3) [IMPLEMENTED]"]
-    C2 --> D
-    C1 -. "Future Hybrid Fusion [PROPOSED - Phase 4]" .-> H["Hybrid Star Candidate Consolidation [PROPOSED]"]
-    C2 -. "Future Hybrid Fusion [PROPOSED - Phase 4]" .-> H
-    D --> E["Unverified Prediction Export & Ground-Truth-Free SNR [IMPLEMENTED: evaluation/]"]
-    H --> F["Geometric / Graph Star-Pattern Representation [PROPOSED - Phase 3]"]
-    F --> G["Astronomical Reference Catalogue Matching & Verification [PROPOSED - Phase 3]"]
-    G --> I["Constellation Recognition & Confidence Estimation [PROPOSED - Phases 3-4]"]
-    I --> J["Visual Constellation Overlay & Local Python UI [PROPOSED - Phase 5]"]
+    A["Input Night-Sky Photo (Local Disk / Upload) [IMPLEMENTED: image.io]"] --> B["Validation, Scale Metadata & Preprocessing [IMPLEMENTED + PROPOSED]"]
+    B --> C1["Phase 1 Frozen CV Baselines: CV1, CV2, CV3 [IMPLEMENTED]"]
+    B --> C2["Core A: Improved Classical CV Detector (Background + Saturated Core + Scale NMS) [PROPOSED]"]
+    C2 -. "Optional D (RO5 Gated): Lightweight ML Refiner / Compact PyTorch CPU [OPTIONAL]" .-> D["Unified Star Candidates: stars_xyf (N, 3) [IMPLEMENTED CONTRACT]"]
+    C1 --> D
+    D --> E["Core B: Invariant Geometric Pattern Descriptors (Triangles / Quads) [PROPOSED: recognition/]"]
+    F["Local Offline Reference Catalogue (Yale BSC5 + IAU 10 Constellations in data/catalogs/) [PROPOSED: catalog/]"] --> G["Core C: Geometric Lookup, RANSAC Verification & Unknown Rejection [PROPOSED: recognition/]"]
+    E --> G
+    D --> H1["Verified Detection Evaluation & CPU Timing/RAM Benchmarks [IMPLEMENTED: matching.py]"]
+    G --> H2["Verified Recognition Evaluation & Perturbation Stress Tests [PROPOSED]"]
+    G --> I["Core E: Offline Local UI App (Overlay, Confidence, Local Save) [PROPOSED: app/]"]
 ```
 
 ---
@@ -188,20 +190,15 @@ Running the Colab baseline and the local package on the same 5 ESA/Hubble images
 
 ---
 
-## 10. Deep Learning Architecture (`[PROPOSED — Phase 2]`)
+## 10. Optional Machine Learning Architecture (`[IMPLEMENTED SCAFFOLDING / OPTIONAL GATED — RO5]`)
 
-Phase 2 deep learning has **not started**. All choices below reflect `project-brief_v2.md` §4 & §7, [AGENTS.md](../../AGENTS.md), and Task 01 hardware/data constraints:
+Under `ADR-017`, machine learning is **optional, CPU-first, and strictly feasibility-gated** against improved classical CV (`Core A`):
 
-1. **Framework Mandate:** **PyTorch** exclusively (`torch>=2.0`, `torchvision>=0.15` in `[project.optional-dependencies.dl]`). TensorFlow, Keras, and JAX are prohibited.
-2. **Rejection of Legacy Notebook Code:** External `combined-deep-learning-notebook.ipynb` is **100% TensorFlow/Keras** educational lab material containing multiple code bugs (wrong higher-order derivative chain rule, unused loop `lr`, post-split validation overwrite), `colab2pdf` Linux shell magics, heavy ImageNet `VGG16` (`138M` params / `528 MB` unsuitable for local 8 GB CPU), and severe data-leakage anti-patterns (fitting scalers before `train_test_split`, overlapping LSTM sequences). None of its code may be copied into `src/constellation_detection/`.
-3. **Candidate PyTorch Architectures to Investigate (from `project-brief_v2.md`):**
-   - **Lightweight U-Net / Encoder-Decoder Star Segmentation:** Pixel-wise star mask + centroid extraction on downscaled or tiled crops.
-   - **Heatmap-Based Keypoint Localization + Local Sub-Pixel Offset Head:** CenterNet-style dense 2D Gaussian star heatmap without anchor-box mismatch on `2–6 px` point sources, extracting peaks cleanly via local maxima / NMS.
-   - **Custom Lightweight CNN Star / Artifact Refiner:** Patch-based candidate scoring network classifying/refining CV candidates (filtering watermarks, galaxy cores, hot pixels, Milky Way knots, and smartphone noise).
-4. **CPU-Feasible Inference & Tiling Strategy:**
-   - Target compact parameter counts (e.g., single-digit millions of parameters or depthwise-separable encoder blocks) so inference fits within the local `8 GB` CPU budget.
-   - Support tiled window inference with overlap blending (or bounded-resolution inference with explicit scale metadata) to avoid out-of-memory failures on `4000×3000+` DSLR/smartphone photos.
-   - All model loading paths must support CPU deserialization (`map_location="cpu"`) under `torch.inference_mode()`.
+1. **Candidate Track 1 — Lightweight Classical ML (`[PROPOSED]`, `scikit-learn` future optional):** Extracted candidate feature vectors (radial intensity ratios, local SNR, second-moment elongation, saturation ratio, multi-scale DoG response) scored by Random Forest / Gradient Boosting / regularized linear models to reject non-stellar artifacts (`~1–30 s` CPU training, `< 5 ms` inference).
+2. **Candidate Track 2 — Compact PyTorch CPU (`[IMPLEMENTED INFRA — UNTRAINED]`, `ADR-003`):**
+   - PyTorch is the sole deep-learning framework when DL is evaluated (`TensorFlow`, `Keras`, and `JAX` are prohibited). External `combined-deep-learning-notebook.ipynb` remains rejected (`ADR-013`).
+   - `StarCenterUNetMini` ([models.py](../../src/constellation_detection/detection/dl/models.py), `~195k` params) + tiled CPU inference (`detect_stars_dl`, `map_location="cpu"`, `torch.inference_mode()`) and `StarCenterLoss` are implemented and unit-tested locally, but **untrained** on full `ds01-v1.0` pending local CPU feasibility timing/RAM measurement.
+3. **Adoption Rule (`ADR-017`):** Neural networks or tabular ML enter the primary pipeline **only if** controlled held-out evaluation proves measurable detection/recognition improvement within the Core i3-8130U / `8 GB` RAM budget.
 
 ---
 
@@ -245,51 +242,46 @@ Phase 4 integrates the best experimentally validated Phase 1–3 components:
 
 ## 14. Technology Stack
 
-| Category | `[IMPLEMENTED]` (`pyproject.toml` & Audited `.venv`) | `[PROPOSED]` (`project-brief_v2.md` §10) | Status / Discrepancy Note |
+| Category | `[IMPLEMENTED]` (`pyproject.toml` & Audited `venv/`) | `[PROPOSED]` (Future Phases) | Status / Notes |
 |---|---|---|---|
-| **Language** | Python `>=3.10` (audited `.venv`: `3.13.17`) | Python | Implemented |
-| **Image Processing** | `opencv-python>=4.7` (audited: `5.0.0.93`), `scikit-image>=0.20` (`0.26.0`) | OpenCV | `scikit-image` used by CV3 (`blob_dog`), omitted from `v2` §10 (`[DISCREPANCY]`) |
-| **Numerical / Spatial** | `numpy>=1.23` (`2.5.4`), `scipy>=1.9` (`1.18.1`) | NumPy | `scipy` (`cKDTree`) used by shared NMS, omitted from `v2` §10 (`[DISCREPANCY]`) |
-| **Data Processing** | `pandas>=1.5` (`3.1.1`) | Pandas | Implemented |
-| **Visualization** | `matplotlib>=3.6` (`3.11.2`) | Matplotlib | Implemented |
-| **Deep Learning** | `torch>=2.0`, `torchvision>=0.15` (optional extra `[dl]`, **not installed locally**) | **PyTorch** (sole framework) | Optional extra defined; not installed locally |
-| **ML Utilities** | — | Scikit-learn | Proposed (Phase 2+) |
-| **Experiment Tracking** | — | TensorBoard | Proposed (Phase 2) |
-| **UI / App** | — | Streamlit | Proposed (Phase 5) |
-| **Inference Runtime** | — | ONNX Runtime (optional) | Proposed (Phase 5) |
-| **Quality / Testing** | `pytest>=7.2` (`9.2.0`), `ruff>=0.3` (`0.17.5`), `ipykernel` (`7.4.0`) | Jupyter / Google Colab | Implemented locally |
+| **Language** | Python `>=3.10` (active `venv/`: `3.13.17`) | Python `3.13` local | Implemented |
+| **Image Processing** | `opencv-python>=4.7` (`5.1.0.95`), `scikit-image>=0.20` (`0.26.0`) | — | Implemented |
+| **Numerical / Spatial** | `numpy>=1.23` (`2.5.4`), `scipy>=1.9` (`1.18.1`) | — | Implemented (`cKDTree`, Hungarian matching) |
+| **Data & Viz** | `pandas>=1.5` (`3.1.1`), `matplotlib>=3.6` (`3.11.2`) | — | Implemented |
+| **Deep Learning (Optional)** | `torch 2.15.0+cpu`, `torchvision 0.29.2+cpu` in `venv/` (`[dl]` optional extra) | Optional CPU feasibility benchmark only | Optional & gated (`ADR-017`; `cuda=False`) |
+| **Classical ML (Future Optional)** | Not installed | `scikit-learn` (future optional extra) | Pending approval before Optional D ML phase |
+| **UI / App (Future Optional)** | Not installed | `streamlit` (candidate future optional extra) | Pending approval before Phase 5 |
+| **Quality / Testing** | `pytest>=7.2` (`9.2.0`), `ruff>=0.3` (`0.17.6`), `ipykernel` (`7.4.0`), `psutil` (`7.2.2`) | Offline local pytest/ruff | Implemented locally (`158` passing tests) |
 
 ---
 
 ## 15. Hardware Constraints
 
-Comparison between documented planning specs (`project-brief_v2.md` §9) and the direct read-only Task 01 environment audit:
+Comparison between documented planning specs (`project-brief_v2.md` §9) and direct Windows environment audits:
 
-| Resource | `project-brief_v2.md` §9 Specification | Verified Task 01 Audit (`2026-11-21`) | Operational Consequence |
+| Resource | Brief Specification | Verified Local Baseline (`venv/`) | Operational Consequence |
 |---|---|---|---|
-| **OS / Arch** | Windows PC (implied) | Windows 11 (`AMD64`) | Windows paths must stay out of `src/` (`AGENTS.md` §2) |
-| **CPU** | Intel Core i3-8130U, `2.20 GHz` | 4 logical CPU cores (`AMD64`) | Limited multi-worker throughput; avoid heavy CPU training |
-| **System RAM** | `8 GB RAM` | **`7.91 GiB` total** (`0.21 GiB` free / **97% load** during audit) | Severe OOM / swap risk; requires compact models & bounded/tiled inputs |
-| **GPU / CUDA** | Intel UHD Graphics 620 (integrated) | **No NVIDIA GPU, no `nvidia-smi`, no CUDA, no `torch`** | GPU training impossible locally; all training runs on Colab GPU |
-| **Disk Storage** | `~1.14 TB storage` (`[DISCREPANCY]`) | Mounted `C:\`: `255.10 GB` (`136.57 GiB` free); `D:\`: `78.64 GB` (`61.57 GiB` free); total `333.74 GB` (`~311 GiB`) | Discrepancy likely reflects an unmounted/external drive; keep large datasets/checkpoints gitignored and externalized via env vars |
+| **OS / Arch** | Windows PC (implied) | Windows 11 (`AMD64`) | Keep OS paths out of `src/` (`AGENTS.md` §5) |
+| **CPU** | Intel Core i3-8130U, `2.20 GHz` | `2` physical cores / `4` threads (`torch.get_num_threads() == 2`) | Prioritize fast CV + geometric matching; gate ML strictly |
+| **System RAM** | `8 GB RAM` | **`7.91 GiB` total** (`~0.21–2.15 GiB` idle headroom) | Restrict batch sizes, bound/tile high-res images, profile peak RSS |
+| **GPU / CUDA** | Intel UHD Graphics 620 (integrated) | **No NVIDIA GPU, no CUDA (`cuda_available == False`)** | 100% CPU-first workflow (`ADR-017`) |
+| **Disk Storage** | `~1.14 TB storage` (`[DISCREPANCY]`) | Mounted `C:\` + `D:\`: `333.74 GB` (`~198 GiB` free combined) | Discrepancy likely reflects unmounted/external drive; keep large raw/runs data gitignored |
 
 ---
 
-## 16. Local Execution Strategy
+## 16. Fully Local Execution Strategy (`ADR-017`)
 
-Aligned with [AGENTS.md](../../AGENTS.md) §2 & §4 and [README.md](../../README.md):
-- **Primary Local Roles:** Software engineering, Phase 1 CV execution, unit testing (`python -m pytest`), linting (`python -m ruff check .`), lightweight notebook verification, CPU model inference (`map_location="cpu"`), and final Phase 5 local app hosting.
-- **Environment Independence:** `src/constellation_detection/` must never import `google.colab` or hardcode OS paths. All filesystem I/O resolves through [config.py](../../src/constellation_detection/config.py) (`ProjectPaths.from_paths()` reading `CONSTELLATION_PROJECT_ROOT`, `CONSTELLATION_DATA_DIR`, `CONSTELLATION_OUTPUT_DIR`) or explicit function parameters.
-- **Memory Discipline (`8 GB RAM`):** Process high-resolution images either at a controlled working dimension (with recorded scale factors) or via spatial tiling; never preload uncompressed multi-megapixel tensor batches into CPU RAM.
+Aligned with [AGENTS.md](../../AGENTS.md) §5, [ENVIRONMENT.md](../ENVIRONMENT.md), and [README.md](../../README.md):
+- **100% Offline Local Compute:** All software development, dataset curation, baseline & improved CV execution, local CPU feasibility testing, geometric constellation matching, `pytest`/`ruff` checks, and the final Phase 5 UI execute strictly locally on the Windows host.
+- **Strict Network Exclusion at Runtime:** Internet access may be used manually beforehand to fetch static open imagery or catalogues, which are stored locally under `data/` (`SHA-256` verified). Normal application execution makes zero cloud, Drive, remote DB, or external API calls.
+- **Environment Independence:** `src/constellation_detection/` never imports `google.colab` or hardcodes personal paths. All I/O resolves through [config.py](../../src/constellation_detection/config.py) (`ProjectPaths`) or explicit arguments.
+- **Memory & CPU Discipline (`Core i3` / `8 GB RAM`):** Use bounded working dimensions or tiled windows for multi-megapixel inputs, `torch.inference_mode()` with `map_location="cpu"` for optional PyTorch models, and explicit multi-trial warmup benchmarks (`mean_latency_ms` + `psutil` peak RSS).
 
 ---
 
-## 17. Google Colab Training Strategy
+## 17. Deprecated Cloud / Colab Strategy (`[DEPRECATED — Historical Reference Only]`)
 
-Aligned with [requirements-colab.txt](../../requirements-colab.txt) and `project-brief_v2.md` §9 & §12:
-- **Colab Environment Bootstrapping:** Colab notebooks install the repo package via `pip install -r requirements-colab.txt` (`-e .`), deliberately omitting `torch` and `torchvision` so Colab's preinstalled CUDA/PyTorch runtime remains intact.
-- **Thin Notebooks:** Training/experiment notebooks only configure paths (`ProjectPaths` pointing to Drive/Colab data directories via parameters/env vars), invoke modular training/evaluation functions inside `src/constellation_detection/`, and log seeds and hyperparameters.
-- **Cross-Environment Compatibility Warning (`[RISK]`):** The local `.venv` currently runs **Python `3.13.17`** with `numpy 2.5.4` and `opencv-python 5.0.0.93`, whereas Colab runtimes typically run Python `3.10–3.12` with older NumPy (`1.26`/`2.x`) and PyTorch releases. Avoid Python 3.13-only syntax (`requires-python = ">=3.10"`, Ruff target `py310`), save checkpoints as pure `state_dict` + JSON config (not pickled custom objects), and verify deterministic numerical behavior across both runtimes.
+> **Superseded by `ADR-017` (`2026-11-22`).** Prior project documentation (`ADR-010`, [LOCAL_COLAB_WORKFLOW.md](../LOCAL_COLAB_WORKFLOW.md), and [requirements-colab.txt](../../requirements-colab.txt)) planned a split Google Colab GPU training + local CPU inference workflow. Google Colab, cloud GPU training, and cloud storage are now **excluded** from the project. Legacy Colab artifacts remain explicitly labeled deprecated for historical provenance only.
 
 ---
 
@@ -302,9 +294,9 @@ Aligned with [requirements-colab.txt](../../requirements-colab.txt) and `project
 4. **Diagnostics & Export:** `compute_star_annulus_snr(gray_working, stars_xyf, top_k=30)` computes heuristic SNR; `export_predictions_csv()` writes `outputs/predictions/<stem>_<ext>_<detector>_predictions.csv`; `plot_detector_diagnostics()` renders 4-panel PNGs under `outputs/visualizations/`.
 5. **Leaderboard:** `build_detector_leaderboard()` averages per-image metrics grouped by `detector`.
 
-### 18.2 Proposed Hybrid End-to-End Data Flow (`[PROPOSED — Phases 2–5]`)
-1. **Training Path (Colab GPU):** Verified raw photographs (`data/raw/`) + astrometric WCS/manual verified ground truth (`data/annotations/`) + image-level split manifests (`data/splits/`) → PyTorch training pipeline (`detection/dl/`) → CPU-compatible checkpoints (`outputs/checkpoints/`, gitignored) + validation metrics against Phase 1 CV baseline (`outputs/benchmarks/`).
-2. **Inference & Recognition Path (Local CPU):** User image → input validation & coordinate-scale tracker → Hybrid star detector (Phase 1 CV + Phase 2 PyTorch) → native-space `(x_native, y_native, score, confidence)` extraction → Phase 3 astronomical catalogue geometric/graph matcher (`data/catalogs/`) → constellation IDs + vertex matches + confidence → Phase 5 visual overlay & report.
+### 18.2 Proposed Fully Local End-to-End Data Flow (`[PROPOSED — Phases 2–5]`)
+1. **Offline Benchmarking & Training Path (Local CPU):** Verified local datasets (`data/raw/`, `data/annotations/`, `data/splits/` — starting with `ds01-v1.0` and expanding to openly licensed wide-field images) → Frozen Phase 1 CV + Core A Improved CV + Optional D CPU-feasible ML → held-out evaluation (`matching.py`) & run logs (`outputs/runs/`, gitignored).
+2. **Offline Inference & Recognition Path (Local CPU App):** Local user photograph → upload/pixel validation & scale tracker → Core A CV detector (plus Optional D only if justified) → native-space `(x_native, y_native, score)` stars → Core B invariant triangle/quad descriptors → offline local reference catalogue (`data/catalogs/`, initial 10 constellations) → Core C RANSAC verification, confidence & rejection → Phase 5 visual overlay & local save (`outputs/`).
 3. **Strict Isolation Invariant:** Ground truth (`data/annotations/`) is **never** co-located with or populated from `outputs/predictions/`.
 
 ---
@@ -495,11 +487,13 @@ Per `project-brief_v2.md` §6 (none implemented yet because verified GT is absen
 
 ## 25. Dependencies
 
-Defined in [pyproject.toml](../../pyproject.toml) and [requirements-colab.txt](../../requirements-colab.txt), governed by [AGENTS.md](../../AGENTS.md) §3:
+Defined in [pyproject.toml](../../pyproject.toml) and [requirements-local-cpu.txt](../../requirements-local-cpu.txt), governed by [AGENTS.md](../../AGENTS.md) §4 and `ADR-017`:
 - **Core Runtime Dependencies (`[project.dependencies]`):** `numpy>=1.23`, `pandas>=1.5`, `opencv-python>=4.7`, `scipy>=1.9`, `scikit-image>=0.20`, `matplotlib>=3.6`.
 - **Development Extras (`[project.optional-dependencies.dev]`):** `pytest>=7.2`, `ruff>=0.3`.
-- **Deep Learning Extras (`[project.optional-dependencies.dl]`):** `torch>=2.0`, `torchvision>=0.15` *(deferred to Phase 2; TensorFlow/Keras/JAX forbidden)*.
-- **Packaging Note (`[KNOWN ISSUE]`):** Local `.venv` contains stale `src/constellation_detection.egg-info/requires.txt` (`14-11-2026`) still referencing removed `Pillow>=9.4` and `PyYAML>=6.0`.
+- **Deep Learning Extras (`[project.optional-dependencies.dl]`):** `torch>=2.0`, `torchvision>=0.15` (CPU wheels installed in local `venv/`; TensorFlow/Keras/JAX prohibited; DL optional and feasibility-gated).
+- **Future Optional Dependencies (Not Yet Installed):** `scikit-learn` (candidate classical ML extra under `RO5`), `streamlit` (candidate Phase 5 offline local UI extra under `RO6`). Both require explicit approval before installation.
+- **Deprecated Manifest:** [requirements-colab.txt](../../requirements-colab.txt) is marked deprecated under `ADR-017`.
+- **Packaging Note (`[KNOWN ISSUE]`):** Legacy Phase 1 `.venv` metadata contains stale `src/constellation_detection.egg-info/requires.txt` (`14-11-2026`); active `venv/` is clean and locked in [requirements-local-cpu.lock.txt](../../requirements-local-cpu.lock.txt).
 
 ---
 
@@ -539,13 +533,12 @@ Defined in [pyproject.toml](../../pyproject.toml) and [requirements-colab.txt](.
 7. **Multi-Constellation Images Without Labels:** `cygnus_heic0720c.jpg` (Cygnus/Lyra/Aquila) and `ursa_minor_heic0401g.jpg` (Ursa Minor + Ursa Major) contain multiple constellations.
 
 ### 28.2 Repository & Validation Limitations
-- Zero verified ground truth → no precision, recall, F1, or pixel localization error available yet.
-- `src/constellation_detection/config.py` has no dedicated unit test file.
-- `src/constellation_detection.egg-info/` is stale (`14-11-2026`, listing removed `Pillow`/`PyYAML`).
-- `outputs/visualizations/phase1_detector_comparison_summary.png` is orphaned/stale from commit `f1ec613` (`95.62/142.74/445.16 ms`).
+- Local `ds01-v1.0` (`24` ZTF+Gaia cutouts) verifies narrow-field point-source star detection; verified **wide-field constellation ground truth** covering the 10 approved constellations and smartphone captures is still missing.
+- Phase 2 PyTorch `StarCenterUNetMini` CPU training & Core A improved classical CV have not yet completed a full benchmark on `ds01-v1.0`.
+- `src/constellation_detection.egg-info/` still carries older metadata in legacy `.venv`; `outputs/visualizations/phase1_detector_comparison_summary.png` is an orphaned chart from commit `f1ec613`.
 
 ---
 
-## 29. Unresolved Architecture Questions
+## 29. Architecture Decisions & Remaining Approvals
 
-Eight open architectural and dataset decisions (`UD-001` through `UD-008`) require explicit user approval before modifying Phase 1 baselines or beginning Phase 2 implementation. Full options, trade-offs, and impact assessments are tracked in [DECISIONS.md](./DECISIONS.md#5-unresolved-questions-and-new-decisions-requiring-user-approval).
+Authoritative decisions (`ADR-001` through `ADR-017`, including `ADR-017` Fully Local policy and superseded `ADR-010`) alongside remaining open questions (`UD-001`, `UD-002`, `UD-003` Phase 3 wide-field GT, `UD-004` Optional ML CPU gate, `UD-005`, `UD-006`, `UD-008`) are tracked in [DECISIONS.md](./DECISIONS.md#5-unresolved-questions-and-new-decisions-requiring-user-approval).

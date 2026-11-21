@@ -1,6 +1,6 @@
 # Local Python CPU Environment (`venv/`)
 
-This document specifies the reproducible local Windows CPU environment for **Vision-Based Constellation Detection and Recognition Using Hybrid Computer Vision and Deep Learning** (`constellation-detection` v0.1.0).
+This document specifies the reproducible local Windows CPU environment for **Fully Local Vision-Based Constellation Detection and Recognition Using Computer Vision, Geometric Pattern Matching, and Lightweight Machine Learning** (`constellation-detection` v0.1.0, `ADR-017`).
 
 ---
 
@@ -10,7 +10,7 @@ This document specifies the reproducible local Windows CPU environment for **Vis
 | :--- | :--- | :--- |
 | **OS / Architecture** | Windows 11 (`10.0.26200`), `AMD64` | Keep Windows-specific paths out of `src/` (`AGENTS.md`) |
 | **CPU** | Intel Core i3-8130U (`2` physical cores / `4` logical threads, up to `2.20 GHz`) | Suitable for Phase 1 CV, tests, and CPU inference (`torch.get_num_threads() == 2`) |
-| **GPU / Accelerator** | Intel UHD Graphics 620 integrated (**no NVIDIA GPU / no CUDA**) | Install PyTorch **CPU-only** wheels locally; run GPU training in Google Colab |
+| **GPU / Accelerator** | Intel UHD Graphics 620 integrated (**no NVIDIA GPU / no CUDA**) | Install PyTorch **CPU-only** wheels locally; all computation executes locally on CPU (`ADR-017`, no Colab/cloud GPU) |
 | **System RAM** | `7.91 GiB` (`8.49 GB`) total (`~2.15 GiB` free headroom observed idle) | Use `torch.inference_mode()`, `batch_size=1`, and bounded/tiled inference locally |
 | **Disk Footprint** | `venv/` occupies **`1217.8 MiB` (`1.189 GiB`)** alongside legacy Phase 1 `.venv/` (`595.7 MiB`) | `venv/` is gitignored and resides on `D:\` (`61.56 GiB` free) |
 
@@ -57,7 +57,7 @@ venv\Scripts\python.exe -m pip install --upgrade pip
 venv\Scripts\python.exe -m pip install -r requirements-local-cpu.lock.txt
 ```
 
-See also [requirements-local-cpu.txt](../requirements-local-cpu.txt) for constrained local dependencies and [requirements-colab.txt](../requirements-colab.txt) for Colab GPU sessions (`-e .` without overriding Colab's CUDA PyTorch).
+See also [requirements-local-cpu.txt](../requirements-local-cpu.txt) for constrained local CPU dependencies. *(Historical [requirements-colab.txt](../requirements-colab.txt) is deprecated under `ADR-017`.)*
 
 ---
 
@@ -106,5 +106,5 @@ All checks ran inside `venv/` (`torch 2.15.0+cpu`, `cuda_available = False`, `1`
 1. **`Python 3.15.2` on `PATH`**: System `PATH` lists both `Python313` and `Python315`. Always invoke `C:\Users\shourya\AppData\Local\Programs\Python\Python313\python.exe` (or `venv\Scripts\python.exe` directly) when recreating environments, because `Python 3.15` lacks stable PyTorch/SciPy wheels.
 2. **PyPI vs. PyTorch CPU Index**: Do **not** run bare `pip install -r` with `--index-url https://download.pytorch.org/whl/cpu` globally alongside PyPI packages (`opencv-python`, `pytest`, etc.); use `--extra-index-url` (as in [requirements-local-cpu.txt](../requirements-local-cpu.txt)) or install `torch`/`torchvision` in Step 2 first.
 3. **PowerShell `Activate.ps1` Blocked**: Run `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass` or call `venv\Scripts\python.exe` directly without activating.
-4. **Local vs. Colab Python Minor Version**: Local uses Python `3.13.17` while Colab often runs `3.10–3.12`. Write `>=3.10`-compatible code (`requires-python = ">=3.10"`, Ruff `target-version = "py310"`), save weights via CPU `state_dict`, and load checkpoints strictly with `torch.load(..., map_location="cpu", weights_only=True)`.
+4. **Portable Python Compatibility**: Local `venv/` uses Python `3.13.17`. Keep all source code `>=3.10`-compatible (`requires-python = ">=3.10"`, Ruff `target-version = "py310"`), save weights via CPU `state_dict`, and load checkpoints strictly with `torch.load(..., map_location="cpu", weights_only=True)`.
 5. **Known Limitations**: No CUDA GPU locally; `jupyterlab`/`nbformat` web server packages are omitted by default (IDE notebook UI handles `.ipynb` via `ipykernel`); tight `7.91 GiB` RAM ceiling requires small models and tiled CPU inference for multi-megapixel images.

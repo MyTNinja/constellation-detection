@@ -1,8 +1,8 @@
 # Architecture Decision Register (`DECISIONS.md`)
 
-> **Last Updated:** 2026-11-21  
-> **Repository Baseline:** `main` @ `71bc41b`  
-> **Governance Policy:** Every entry below is traced directly to existing repository files, project briefs (`project-brief.md`, `project-brief_v2.md`), legacy notebooks, or verified Task 01 findings. **No decisions have been fabricated.** Unresolved design choices are isolated in Section 5 and await explicit user approval.
+> **Last Updated:** 2026-11-22  
+> **Repository Baseline:** `main` @ `2fa1e13`  
+> **Governance Policy:** Every entry below is traced directly to existing repository files, project briefs (`project-brief.md`, `project-brief_v2.md`), legacy notebooks, verified Task 01 findings, or explicit user approvals. **No decisions have been fabricated.** Unresolved design choices remain isolated in Section 5 and await explicit user approval.
 
 ---
 
@@ -33,13 +33,14 @@
 | [ADR-007](#adr-007-reject-fixed-pixel-distance-thresholds-as-sole-recognizer) | Reject Fixed Pixel-Distance Thresholds as Sole Recognizer | Accepted (Planned — Phase 3) / Rejected Approach | `project-brief_v2.md` §11.6; `constellation-extraction.ipynb` |
 | [ADR-008](#adr-008-strict-separation-of-predictions-and-verified-ground-truth) | Strict Separation of Unverified Predictions and Ground Truth | **Implemented & Enforced** | `AGENTS.md` §1; `project-brief_v2.md` §7 L196; `export.py`; `compare.py` |
 | [ADR-009](#adr-009-modular-environment-independent-package-and-thin-notebooks) | Modular Environment-Independent Package & Lightweight Notebooks | **Implemented** | `AGENTS.md` §2; `config.py`; `phase1_traditional_cv_demo.ipynb` |
-| [ADR-010](#adr-010-hybrid-colab-gpu-training-and-local-cpu-execution) | Hybrid Colab GPU Training and Local CPU Execution / App Deployment | Accepted (Local Phase 1 Implemented; Colab Phase 2 Planned) | `project-brief_v2.md` §3, §9; `AGENTS.md` §2; `requirements-colab.txt` |
+| [ADR-010](#adr-010-hybrid-colab-gpu-training-and-local-cpu-execution) | Hybrid Colab GPU Training and Local CPU Execution / App Deployment | **Superseded** (by [ADR-017](#adr-017-fully-local-cpu-first-execution-geometric-recognition-priority-and-feasibility-gated-ml)) | `project-brief_v2.md` §3, §9; [requirements-colab.txt](../../requirements-colab.txt) |
 | [ADR-011](#adr-011-progressive-single-to-multi-and-partial-constellation-scope) | Progressive Single- to Multi- and Partial-Constellation Scope | Accepted (Planned — Phases 3–4) | `project-brief_v2.md` §3, §7 |
-| [ADR-012](#adr-012-support-astrophotography-and-smartphone-imagery) | Support Astrophotography and Smartphone Photographs (`RQ5`) | Accepted (Partially Realized — Astrophotography Only So Far) | `project-brief_v2.md` §3, §5 (`RQ5`) |
+| [ADR-012](#adr-012-support-astrophotography-and-smartphone-imagery) | Support Astrophotography and Smartphone Photographs (`RQ4`) | Accepted (Partially Realized — Astrophotography Only So Far) | `project-brief_v2.md` §3, §5 (`RQ5` -> `RQ4`) |
 | [ADR-013](#adr-013-treat-combined-deep-learning-notebook-as-conceptual-reference-only) | Treat `combined-deep-learning-notebook.ipynb` as Conceptual Reference Only | Accepted / Rejected Implementation Source | `project-brief_v2.md` §8; `AGENTS.md` §1–3; Task 01 Audit F |
 | [ADR-014](#adr-014-local-only-phase-1-workflow-without-ci-or-pull-requests) | Local-Only Phase 1 Development Without GitHub Actions or PRs | **Implemented** | `AGENTS.md` §4; Git commit `71808a0` |
 | [ADR-015](#adr-015-phase-1-working-resolution-nms-and-gt-free-diagnostics) | Standardize `max_dim=800`, Shared `cKDTree` NMS (`10 px`), and `top30_snr` | **Implemented** | `compare.py`; `nms.py`; `diagnostics.py`; `01_Project_Init...ipynb` |
 | [ADR-016](#adr-016-phase-1-colab-to-package-migration-adjustments) | Phase 1 Colab-to-`src/` Bug Fixes and Refactoring Adjustments | **Implemented** *(Partially Divergent)* | `threshold.py`; `tophat.py`; `dog.py`; `compare.py`; `export.py`; `overlays.py` |
+| [ADR-017](#adr-017-fully-local-cpu-first-execution-geometric-recognition-priority-and-feasibility-gated-ml) | Fully Local CPU-First Execution, Geometric Recognition Priority, and Feasibility-Gated ML | **Accepted** (Supersedes `ADR-010`) | User Prompt 2 (`2026-11-22`); [PROJECT_SCOPE.md](./PROJECT_SCOPE.md) |
 
 ---
 
@@ -115,11 +116,11 @@
 - **Consequences:** All Phase 2–5 modules must live in `src/constellation_detection/`, covered by unit tests and decoupled from notebook UI state.
 
 ### ADR-010: Hybrid Colab GPU Training and Local CPU Execution
-- **Status:** Accepted (Local Phase 1 Implemented; Colab Phase 2 Planned)
-- **Sources:** `project-brief_v2.md` §3, §9, §12; [AGENTS.md](../../AGENTS.md#L19); [requirements-colab.txt](../../requirements-colab.txt); [README.md](../../README.md#L76-L80).
-- **Decision:** Perform neural network training and GPU-heavy experiments in Google Colab (`requirements-colab.txt` preserves Colab's native PyTorch/CUDA build), while keeping software development, automated testing, CV preprocessing, model inference (`map_location="cpu"`), and the final Phase 5 application runnable locally on an `8 GB RAM` / 4-core CPU machine without CUDA.
+- **Status:** **Superseded** by [ADR-017](#adr-017-fully-local-cpu-first-execution-geometric-recognition-priority-and-feasibility-gated-ml) (`2026-11-22`)
+- **Sources:** `project-brief_v2.md` §3, §9, §12; [AGENTS.md](../../AGENTS.md#L19); [requirements-colab.txt](../../requirements-colab.txt); [README.md](../../README.md).
+- **Historical Decision:** Perform neural network training and GPU-heavy experiments in Google Colab (`requirements-colab.txt` preserves Colab's native PyTorch/CUDA build), while keeping software development, automated testing, CV preprocessing, model inference (`map_location="cpu"`), and the final Phase 5 application runnable locally on an `8 GB RAM` / 4-core CPU machine without CUDA.
 - **Rationale:** Local workstation has no NVIDIA GPU/CUDA (`7.91 GiB` RAM, 97% utilized in audit).
-- **Consequences:** Phase 2 PyTorch architectures must be compact enough for local CPU execution and free of GPU-only dependencies at inference time.
+- **Superseded Reason:** Replaced by `ADR-017` under user direction to make the entire project 100% local, offline, CPU-first, and free of external cloud/Colab dependencies (`requirements-colab.txt` and `docs/LOCAL_COLAB_WORKFLOW.md` marked deprecated).
 
 ### ADR-011: Progressive Single to Multi and Partial Constellation Scope
 - **Status:** Accepted (Planned — Phases 3–4)
@@ -162,6 +163,22 @@
   5. Renamed CV1 identifier to `"global_threshold"` and hardcoded detector thresholds/kernel parameters as module constants rather than constructor arguments.
 - **Consequences:** Zero impact on 5-image `total_stars` / `top30_snr` parity (`100%` match preserved), but CV1 naming inconsistency and removed parameter configurability remain open for review (`UD-005`, `UD-006`).
 
+### ADR-017: Fully Local CPU-First Execution, Geometric Recognition Priority, and Feasibility-Gated ML
+- **Status:** **Accepted** (Supersedes [ADR-010](#adr-010-hybrid-colab-gpu-training-and-local-cpu-execution))
+- **Sources:** User Fully Local Prompt Pack (Prompt 1 Audit Report & Prompt 2 Approval, `2026-11-22`); [PROJECT_SCOPE.md](./PROJECT_SCOPE.md); [RESEARCH_QUESTIONS.md](./RESEARCH_QUESTIONS.md); [DEVELOPMENT_ROADMAP.md](./DEVELOPMENT_ROADMAP.md).
+- **Decision:** Adopt the revised project direction (**Fully Local Vision-Based Constellation Detection and Recognition Using Computer Vision, Geometric Pattern Matching, and Lightweight Machine Learning**) with ten binding architectural commitments:
+  1. **Fully Local Execution:** All development, dataset preparation, training, inference, evaluation, and application deployment execute locally on Windows hardware; Google Colab, cloud GPU training, Google Drive dependencies, cloud storage dependencies, hosted inference, runtime external API calls, remote databases, and online catalogue lookups during normal operation are excluded. (Internet access may be used manually beforehand for static reference/data acquisition, stored locally.)
+  2. **CPU-First Development:** Target and benchmark within local CPU constraints (`Intel Core i3-8130U @ 2.20 GHz`, `8 GB` RAM, `Intel UHD Graphics 620`, zero CUDA dependency).
+  3. **Traditional CV Primary Detection (`RO1`, `RO2`):** Preserve frozen Phase 1 CV detectors (`ADR-005`) and build an additive improved classical CV detector addressing saturated guide stars, sky background variation, extended-source FPs, and scale-aware NMS.
+  4. **Geometric Matching Primary Recognition (`RO3`, `RO4`):** Construct scale-, rotation-, translation-, and chirality-invariant star-pattern descriptors (triangles/quads) with robust correspondence verification, calibrated confidence scoring, and explicit unknown-pattern rejection (never arbitrary pixel-distance thresholds per `ADR-007`).
+  5. **Optional Feasibility-Gated Lightweight ML (`RO5`):** Lightweight classical ML (future optional `scikit-learn`) and compact PyTorch CPU models (existing `StarCenterUNetMini` infra) remain optional and are integrated **only** if justified by local CPU latency, peak RAM, and held-out verified ground-truth gains over traditional CV.
+  6. **Ten Initial Supported Constellations (`UD-007` Resolved):** Target Orion, Ursa Major, Ursa Minor, Cassiopeia, Cygnus, Lyra, Aquila, Scorpius, Leo, and Taurus for the first recognition milestone inside an extensible schema, without claiming support for all 88 IAU constellations.
+  7. **Offline Local Reference Catalogue:** Store verified astronomical bright-star tables and IAU asterism definitions locally under `data/catalogs/`.
+  8. **No Sensor-Based Recognition (`ADR-001`):** Strictly prohibit GPS, compass, gyroscope, accelerometer, or orientation/clock ephemeris shortcuts.
+  9. **Ground-Truth-Based Evaluation (`ADR-008`):** Compute supervised detection and recognition metrics exclusively against independently verified annotations (e.g., local `ds01-v1.0` ZTF+Gaia DR3 pilot and curated local wide-field datasets).
+  10. **Reproducible Local Experiments:** Fix seeds, record software versions, log CPU runtime/peak RAM, track dataset split manifests, and record Git commit SHAs for all experiments.
+- **Consequences:** Cloud workflows (`requirements-colab.txt`, `docs/LOCAL_COLAB_WORKFLOW.md`) are marked deprecated historical references; existing PyTorch scaffolding (`detection/dl/`, `training/`) is retained for the Optional D CPU feasibility evaluation; `scikit-learn` and `streamlit` are documented as future optional dependencies pending phase approval.
+
 ---
 
 ## 4. Compact Reference: Superseded & Rejected Approaches
@@ -172,6 +189,7 @@
 | **Superseded** | Original Sem V inline notebook as active baseline | `constellation-extraction.ipynb` | Replaced by modular Phase 1 CV detectors (`ADR-005`) |
 | **Superseded** | Colab `/content/constellation_vision` hardcoded paths & inline cells | `01_Project_Init...ipynb` | Replaced by modular package + `ProjectPaths` (`ADR-009`) |
 | **Superseded** | GitHub Actions CI & PR template workflow | Commit `71808a0` | Removed in favor of local-only Phase 1 workflow (`ADR-014`) |
+| **Superseded** | Hybrid Colab GPU training + local CPU workflow (`ADR-010`) | [LOCAL_COLAB_WORKFLOW.md](../LOCAL_COLAB_WORKFLOW.md) | Replaced by 100% local CPU-first policy (`ADR-017`) |
 | **Rejected** | GPS, compass, gyroscope, device-orientation constellation lookup | `project-brief_v2.md` §1, §3 | Violates purely vision-based core research objective (`ADR-001`) |
 | **Rejected** | CLAHE preprocessing on Top-Hat star maps | `01_Project_Init...ipynb` L163 | Amplified dark-sky background noise (`ADR-006`) |
 | **Rejected** | Arbitrary pixel-distance line connection (`max_distance = 225/140`) | `constellation-extraction.ipynb` | Non-scale/FOV-invariant; does not recognize constellations (`ADR-007`) |
@@ -190,26 +208,20 @@ The following decisions were identified during Task 01 and **must not be improvi
 ### UD-002 — Repository State & Stale Artifacts Cleanup
 - **Question:** Local artifacts currently contain stale `src/constellation_detection.egg-info/requires.txt` (still listing removed `Pillow`/`PyYAML`), orphaned `outputs/visualizations/phase1_detector_comparison_summary.png` (from pre-`71bc41b` commit `f1ec613`), and 6 historical local branches alongside `main`. Should `.egg-info` be refreshed and orphaned outputs regenerated or removed?
 
-### UD-003 — Verified Ground-Truth Dataset Acquisition & Labeling Protocol *(Pre-Phase 2 Gate)*
-- **Question:** Which verified ground-truth strategy should govern Phase 2 dataset construction?
-  - *Option A:* Blind astrometric plate solving (e.g., Astrometry.net WCS) projecting verified Hipparcos/Yale BSC5/Gaia stars to native `(x, y)` up to an explicit limiting magnitude, plus manual QA filtering.
-  - *Option B:* Manual expert point annotation on a curated subset.
-  - *Option C:* Physically realistic synthetic starfield simulation for pretraining/ablation paired strictly with plate-solved real astrophotography/smartphone holdout test sets.
+### UD-003 — Verified Ground-Truth Dataset Acquisition & Labeling Protocol *(Partially Resolved)*
+- **Update (`2026-11-22`):** For point-source star detection (`Phase 2`), the local WCS/Gaia DR3 pilot dataset `ds01-v1.0` (`24` fields, audit `PASS`) is now implemented under `data/`. Still open for **Phase 3–4**: curating an openly licensed **wide-field constellation benchmark** (`10°–40°` FOV astrophotography + smartphone captures) via offline WCS solving and manual QA filtering.
 
-### UD-004 — Phase 2 PyTorch Star-Detection Problem Formulation & First Architecture
-- **Question:** Which formulation should be implemented first in PyTorch under `src/constellation_detection/detection/dl/`?
-  - *Option A:* Compact encoder-decoder / U-Net style Gaussian heatmap + sub-pixel keypoint detector (supports arbitrary/tiled resolutions and fits CPU RAM constraints).
-  - *Option B:* Patch-based CNN classifier/refiner filtering CV candidates (e.g., rejecting watermarks/galaxies/nebulae).
-  - *Option C:* Bounding-box object detector (discouraged for 2–6 px point sources and CPU cost).
+### UD-004 — Optional Phase 2–4 ML Selection Gate *(Reframed under `ADR-017`)*
+- **Update (`2026-11-22`):** Compact `StarCenterUNetMini` PyTorch CPU infrastructure is implemented (`2fa1e13`), while Core A improved classical CV and future optional `scikit-learn` candidate classification remain proposed under `RO2`/`RO5`. Approval of final ML inclusion/exclusion awaits the **local CPU feasibility benchmark** (`latency_ms`, peak RAM, held-out `F1`, and `saturated_recall`).
 
 ### UD-005: Phase 1 Baseline Preservation vs. Saturated-Star and NMS Fixes
-- **Question:** Should frozen Phase 1 detectors remain strictly untouched (`ADR-005`) while exposing optional parameters and native-to-working scale metadata cleanly, and should saturated-star failures (`Betelgeuse`, `Rigel`) + `500`-candidate pre-NMS truncation be addressed strictly in a **separate** Phase 1.5 / Phase 4 hybrid variant rather than mutating Phase 1 baseline numbers?
+- **Question:** Confirm implementing saturated-star recovery (`Betelgeuse`, `Rigel`) + scale-aware NMS strictly as a new additive Core A detector module (`RO2`) while leaving frozen Phase 1 detectors untouched (`ADR-005`).
 
 ### UD-006 — Standardizing `global_threshold` vs. `CV1_GlobalThreshold` Naming
 - **Question:** Should `threshold.py`'s `DETECTOR_NAME` remain `"global_threshold"` for backwards compatibility with existing unit tests (`test_threshold.py`, `test_compare_and_export.py`), or be aligned back to `"CV1_GlobalThreshold"` (requiring coordinated test/UI updates)?
 
-### UD-007 — Target Constellation Subset & Multi-Constellation Labeling Scope
-- **Question:** Which exact list of constellations constitutes `Initial recognition scope: Multiple selected constellations` (`project-brief_v2.md` §3), and should multi-constellation wide-field frames (`Cygnus` + `Lyra` + `Aquila`; `Ursa Minor` + `Ursa Major`) support multi-label ground truth from Phase 3 onward?
+### UD-007 — Target Constellation Subset & Multi-Constellation Labeling Scope *(Resolved by `ADR-017`)*
+- **Resolution (`2026-11-22`):** Milestone 1 targets **10 initial constellations**: Orion, Ursa Major, Ursa Minor, Cassiopeia, Cygnus, Lyra, Aquila, Scorpius, Leo, and Taurus, inside an extensible reference schema that supports future additions without claiming all 88 IAU constellations. Multi-constellation wide-field framing support (`Cygnus + Lyra + Aquila`, `Ursa Minor + Ursa Major`) remains planned for Phase 4.
 
-### UD-008 — Sample Image Copyright Verification & Phase 2 Environment Compatibility
-- **Question:** Given verified XMP attribution to copyrighted photographer **Akira Fujii** on the 5 ESA/Hubble samples (contradicting `scripts/download_phase1_samples.py`'s `"Public-domain / CC-BY"` docstring), how should the sample docstring and future openly licensed benchmark imagery (strict CC0/CC-BY) be handled? Additionally, confirm target Python version policy between local Python `3.13.17` (`numpy 2.5.4`) and Colab Python `3.10–3.12` before installing `[dl]` (`PyTorch`).
+### UD-008 — Sample Image Copyright Verification
+- **Question:** Given verified XMP attribution to copyrighted photographer **Akira Fujii** on the 5 ESA/Hubble samples (contradicting `scripts/download_phase1_samples.py`'s `"Public-domain / CC-BY"` docstring), how should the sample docstring and future openly licensed wide-field imagery (`CC0`/`CC-BY`) be remediated? *(Note: Local `venv/` already standardizes Python `3.13.17` with `torch 2.15.0+cpu`, and Colab compatibility is retired under `ADR-017`.)*

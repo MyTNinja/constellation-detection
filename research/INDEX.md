@@ -1,6 +1,6 @@
 # Research Reference Index (`research/INDEX.md`)
 
-> **Last Updated:** 2026-11-21  
+> **Last Updated:** 2026-11-22  
 > **Integrity Policy:** This index strictly distinguishes artifacts **actually present and inspected** from external papers, documentation, and catalogues **recommended for future review (`NOT YET REVIEWED` / `NOT YET INGESTED`)**. No recommended paper or external API manual is claimed as previously reviewed.
 
 ---
@@ -10,15 +10,22 @@
 ### 1.1 Tracked Repository Sources (`d:\projects\constellation-detection`)
 | Source | Type | Verified Role in Project |
 |---|---|---|
-| [README.md](../README.md) | Repository overview | Documents Phase 1 modular package, setup, Colab deferral, research rules |
-| [AGENTS.md](../AGENTS.md) | Policy specification | Enforces research integrity, anti-leakage, PyTorch-only mandate, CPU compatibility, local Git workflow |
+| [README.md](../README.md) | Repository overview | Documents Phase 1 baseline, local CPU setup, Fully Local rules (`ADR-017`) |
+| [AGENTS.md](../AGENTS.md) | Policy specification | Enforces research integrity, anti-leakage, Fully Local CPU-first workflow |
+| [docs/context/PROJECT_SCOPE.md](../docs/context/PROJECT_SCOPE.md) | Scope specification | Approved Fully Local title, architecture, `RO1–RO6`, 10 initial constellations |
+| [docs/context/RESEARCH_QUESTIONS.md](../docs/context/RESEARCH_QUESTIONS.md) | Research criteria | Approved `RQ1–RQ4`, evidence gates, honest negative-result criteria |
+| [docs/context/DEVELOPMENT_ROADMAP.md](../docs/context/DEVELOPMENT_ROADMAP.md) | Phase roadmap | Revised local Phases 1–5 & exit gates |
 | [docs/context/ARCHITECTURE.md](../docs/context/ARCHITECTURE.md) | Architecture KB | Authoritative technical system specification (implemented vs. proposed) |
-| [docs/context/DECISIONS.md](../docs/context/DECISIONS.md) | Decision register | Traceable ADRs (`ADR-001`–`ADR-016`) and unresolved approvals (`UD-001`–`UD-008`) |
-| [pyproject.toml](../pyproject.toml) | Build & dependency manifest | Core stack (`numpy`, `pandas`, `opencv-python`, `scipy`, `scikit-image`, `matplotlib`), `[dev]`, `[dl]` |
-| [requirements-colab.txt](../requirements-colab.txt) | Colab install file | Editable install `-e .` preserving Colab GPU/CUDA PyTorch |
-| [src/constellation_detection/](../src/constellation_detection/__init__.py) | Phase 1 Python package | Modular `config`, `image`, `detection` (`nms`, `threshold`, `tophat`, `dog`), `evaluation`, `visualization` |
+| [docs/context/DECISIONS.md](../docs/context/DECISIONS.md) | Decision register | Traceable ADRs (`ADR-001`–`ADR-017`, `ADR-010` Superseded) & open approvals |
+| [docs/ENVIRONMENT.md](../docs/ENVIRONMENT.md) | Environment baseline | Measured Windows CPU `venv/` specs (`Python 3.13.17`, `torch 2.15.0+cpu`, `psutil` timings) |
+| [pyproject.toml](../pyproject.toml) | Build & dependency manifest | Core stack, `[dev]`, optional `[dl]`; future optional `scikit-learn`/`streamlit` documented |
+| [requirements-local-cpu.txt](../requirements-local-cpu.txt) | Local CPU install manifest | Active CPU-only install spec (`--extra-index-url https://download.pytorch.org/whl/cpu`) |
+| [requirements-colab.txt](../requirements-colab.txt) | **[DEPRECATED]** Colab install file | Historical artifact superseded by `ADR-017` |
+| [docs/LOCAL_COLAB_WORKFLOW.md](../docs/LOCAL_COLAB_WORKFLOW.md) | **[DEPRECATED]** Cloud guide | Historical Colab-bridge workflow superseded by `ADR-017` |
+| [src/constellation_detection/](../src/constellation_detection/__init__.py) | Python package (`main` @ `2fa1e13`) | Phase 1 CV + local `datasets/`, `evaluation/matching.py`, `runtime/`, `artifacts/`, optional `detection/dl/` & `training/` |
 | [notebooks/phase1_traditional_cv_demo.ipynb](../notebooks/phase1_traditional_cv_demo.ipynb) | Demo notebook | 4-cell executed Phase 1 benchmark (`36.31 / 80.39 / 314.52 ms` local CPU) |
 | [scripts/download_phase1_samples.py](../scripts/download_phase1_samples.py) | Utility script | Atomic downloader for the 5 ESA/Hubble astrophotography samples |
+| [scripts/prepare_phase2_pilot_dataset.py](../scripts/prepare_phase2_pilot_dataset.py) | Offline dataset builder | Builds local verified ZTF + Gaia DR3 pilot dataset (`ds01-v1.0`, `24` fields) |
 
 ### 1.2 External Pre-Migration / Legacy Sources (`d:\potential captone\`, Untracked by Git)
 > **Note:** Stored outside the active Git working tree and verified read-only during Task 01.
@@ -136,12 +143,12 @@ When papers are reviewed in future work, record them here using the table schema
 
 ## 6. Unresolved Research Topics
 
-The following open scientific and engineering questions bridge Phase 1 to Phases 2–5 and map directly to `UD-003`–`UD-008` in [DECISIONS.md](../docs/context/DECISIONS.md):
+The following open scientific and engineering questions govern Phases 2–5 and map directly to `PROJECT_SCOPE.md`, `RESEARCH_QUESTIONS.md`, and `DECISIONS.md`:
 
-1. **Verifiable Ground-Truth Protocol & Limiting Magnitude (`UD-003`):** Establishing how sky-dependent limiting magnitudes, saturated guide stars, and blended pairs (`Mizar + Alcor`) are labeled cleanly via blind WCS projection + human QA without circular reliance on Phase 1 heuristics.
-2. **Saturated Guide-Star Recovery vs. Background Rejection:** Resolving why Top-Hat hollows bright anchor stars (`Betelgeuse`, `Rigel`) and why `global_threshold` rejects `area > 350`, while rejecting galaxies, nebulae, and text watermarks (`15–22` Orion watermark FPs).
-3. **FOV- and Scale-Invariant Suppression (`fast_nms_stars`):** Replacing or adapting fixed `10.0 px` NMS radii and the `500`-candidate pre-NMS truncation cap across `1.0×–6.1×+` downscaled resolutions.
-4. **Domain Shift Between Astrophotography and Smartphone Captures (`RQ5`):** Modeling hot-pixel bursts, JPEG compression blocks, high-ISO color noise, lens vignetting, wide-angle optical distortion, light pollution gradients, and terrestrial horizons absent from Hubble outreach JPEGs.
-5. **CPU-Feasible PyTorch Formulation (`RQ2`):** Selecting between lightweight U-Net/CenterNet heatmap localization vs. hybrid CV-candidate patch classification under `~1–2 GB` RAM headroom and `Core i3` CPU budgets (`UD-004`).
-6. **Projective Distortion & Partial/Multi-Constellation Matching (`RQ3–RQ4`):** Designing geometric/graph matching invariant to wide-field perspective distortion, partial constellation cropping, heavy clutter/false stars, and multi-constellation overlap (`UD-007`).
-7. **Deterministic Tie-Breaking & Statistical Benchmarking:** Standardizing sub-pixel precision/recall/localization-error matching (`tau` sensitivity curves) and multi-run CPU latency protocols across all future detector ablations.
+1. **Wide-Field Verified Constellation Dataset (`UD-003`):** Expanding beyond narrow-field `ds01-v1.0` (`24` ZTF+Gaia cutouts) to curate an openly licensed offline wide-field test set covering the **10 approved target constellations** and realistic camera/smartphone perturbations.
+2. **Saturated Guide-Star Recovery vs. Background Rejection (`RO2`, `UD-005`):** Resolving why Phase 1 Top-Hat hollows bright anchor stars (`Betelgeuse`, `Rigel`) and `global_threshold` rejects `area > 350`, inside a separate Core A detector without altering frozen Phase 1.
+3. **FOV- and Scale-Invariant Suppression (`fast_nms_stars`):** Replacing fixed `10.0 px` NMS radii and the `500`-candidate pre-NMS truncation cap across varied resolutions (`1.0×–6.1×`).
+4. **Domain Shift Between Astrophotography and Smartphone Captures (`RQ4`):** Modeling hot-pixel bursts, JPEG compression blocks, high-ISO color noise, lens vignetting, wide-angle optical distortion, light pollution gradients, and terrestrial horizons.
+5. **Local CPU Feasibility Gate for Optional ML (`RQ3`, `UD-004`, `ADR-017`):** Benchmarking Core A improved classical CV vs. future optional `scikit-learn` candidate classification and preserved PyTorch CPU `StarCenterUNetMini` strictly within the `Core i3-8130U` / `8 GB RAM` budget.
+6. **Projective Distortion & Partial/Multi-Constellation Matching (`RQ2`):** Designing scale/rotation/chirality-invariant triangle/quad descriptors and RANSAC verification over an offline local reference catalogue (initial 10 constellations, extensible schema), plus calibrated `"Unknown"` rejection.
+7. **Deterministic Statistical Benchmarking:** Standardizing sub-pixel precision/recall/localization-error matching (`matching.py`), confusion matrices, and warmed-up CPU latency + peak RAM protocols.

@@ -1,8 +1,13 @@
-# Local-to-Colab GPU Workflow
+# [DEPRECATED] Local-to-Colab GPU Workflow
 
-This guide defines the operational workflow bridging **Antigravity IDE + Windows CPU development** with **Google Colab GPU training** for Phase 2+ of `constellation-detection`.
+> [!WARNING]
+> **DEPRECATED — Historical Reference Only (`2026-11-22`).**  
+> This workflow was **superseded by [ADR-017](./context/DECISIONS.md#adr-017-fully-local-cpu-first-execution-geometric-recognition-priority-and-feasibility-gated-ml)** (`ADR-010` Superseded). Google Colab, cloud GPU training, Google Drive dependencies, and hosted inference are **excluded** from the active project direction.  
+> For current setup and execution rules, see [ENVIRONMENT.md](./ENVIRONMENT.md), [PROJECT_SCOPE.md](./context/PROJECT_SCOPE.md), [ARCHITECTURE.md](./context/ARCHITECTURE.md), and [DEVELOPMENT_ROADMAP.md](./context/DEVELOPMENT_ROADMAP.md).
 
-> **Current Phase Note**: Phase 2 dataset acquisition (`UD-003`) and deep-learning model selection (`UD-004`) are still **pending user approval**. This document covers the Stage A infrastructure modules (`config`, `runtime`, `artifacts`) that keep code, paths, devices, and transferred checkpoints synchronized without starting model training yet.
+This historical guide defined the prior bridge between **Antigravity IDE + Windows CPU development** and **Google Colab GPU training** for `constellation-detection`.
+
+> **Historical Note**: Retained strictly to preserve provenance of the `config`, `runtime`, and `artifacts` modules, which remain reusable locally on CPU.
 
 ---
 

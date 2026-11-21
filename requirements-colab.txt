@@ -1,3 +1,9 @@
+# [DEPRECATED — Historical Reference Only, Superseded by ADR-017 (2026-11-22)]
+# Google Colab and cloud GPU workflows are excluded under the Fully Local policy.
+# Use requirements-local-cpu.txt (or requirements-local-cpu.lock.txt) and see
+# docs/ENVIRONMENT.md for the supported local CPU installation.
+#
+# Original historical contents preserved below:
 # Lightweight requirements for Google Colab execution.
 # Note: Preinstalled PyTorch/torchvision in Google Colab are intentionally omitted
 # to preserve native GPU/CUDA compatibility.

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "constellation-detection"
 version = "0.1.0"
-description = "Vision-Based Constellation Detection and Recognition Using Hybrid Computer Vision and Deep Learning"
+description = "Fully Local Vision-Based Constellation Detection and Recognition Using Computer Vision, Geometric Pattern Matching, and Lightweight Machine Learning"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -26,6 +26,9 @@ dl = [
     "torch>=2.0",
     "torchvision>=0.15",
 ]
+# Future optional dependencies (not installed until the corresponding approved phase starts):
+#   ml = ["scikit-learn>=1.3"]    # Optional classical ML candidate classification (RO5)
+#   app = ["streamlit>=1.30"]      # Local offline UI application (RO6 / Phase 5)
 
 [tool.setuptools.packages.find]
 where = ["src"]
