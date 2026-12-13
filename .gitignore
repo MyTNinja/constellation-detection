@@ -49,8 +49,8 @@ secrets/
 credentials.json
 client_secret*.json
 
-# Generated datasets (stored persistently in Google Drive or local unversioned storage)
-data/
+# Generated datasets (stored persistently in local unversioned storage)
+/data/
 /datasets/
 *.tfrecord
 *.h5
@@ -71,6 +71,7 @@ models/
 outputs/
 runs/
 logs/
+*.log
 wandb/
 lightning_logs/
 

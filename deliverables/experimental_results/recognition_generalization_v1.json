@@ -1,0 +1,2108 @@
+{
+  "benchmark": "recognition_generalization_v1",
+  "wide_field_real_images": {
+    "CV4_AdaptiveHybridStarDetector": {
+      "available": true,
+      "unavailable_reason": null,
+      "n_images": 5,
+      "top1_correct": 4,
+      "top1_accuracy": 0.8,
+      "topk_recall": 0.8,
+      "median_total_ms": 5147.75,
+      "per_image": [
+        {
+          "image": "cassiopeia_opo0613c.jpg",
+          "expected": "Cas",
+          "detected_stars": 500,
+          "status": "full_match",
+          "predicted": "Cas",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "Cas",
+            "name": "Cassiopeia",
+            "confidence": 0.7316,
+            "match_score": 0.7316,
+            "matched_stars": 5,
+            "total_catalog_stars": 5,
+            "visible_catalog_stars": 5,
+            "coverage": 1.0,
+            "visible_coverage": 1.0,
+            "matched_edges_count": 4,
+            "total_catalog_edges": 4,
+            "edge_coverage": 1.0,
+            "rms_error_px": 0.297,
+            "norm_rms_error": 0.00105,
+            "p_chance": 0.013593,
+            "log10_nfa": -1.716,
+            "flux_rank_score": 0.975,
+            "scale_px_per_rad": 1216.09,
+            "rotation_deg": -59.62,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "Cas",
+              "confidence": 0.7316,
+              "matched_stars": 5,
+              "visible_catalog_stars": 5,
+              "log10_nfa": -1.716,
+              "rms_error_px": 0.297,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "UMi",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 5,
+              "log10_nfa": 1.554,
+              "rms_error_px": 3.524,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=1.55)"
+            },
+            {
+              "iau_code": "Leo",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 5,
+              "log10_nfa": 2.065,
+              "rms_error_px": 5.622,
+              "rejection_reason": "excessive_geometric_residual (rms=5.62px, norm=0.0044)"
+            }
+          ],
+          "latency_ms": 5147.747
+        },
+        {
+          "image": "cygnus_heic0720c.jpg",
+          "expected": "Cyg",
+          "detected_stars": 500,
+          "status": "no_match",
+          "predicted": null,
+          "correct": false,
+          "in_top_candidates": false,
+          "best_match": null,
+          "top3": [
+            {
+              "iau_code": "Lyr",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 5,
+              "log10_nfa": 0.753,
+              "rms_error_px": 3.419,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.75)"
+            },
+            {
+              "iau_code": "Leo",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 5,
+              "log10_nfa": 0.94,
+              "rms_error_px": 3.842,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.94)"
+            },
+            {
+              "iau_code": "Tau",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 8,
+              "log10_nfa": 1.32,
+              "rms_error_px": 2.387,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=1.32)"
+            }
+          ],
+          "latency_ms": 5481.007
+        },
+        {
+          "image": "orion_opo0205b.jpg",
+          "expected": "Ori",
+          "detected_stars": 500,
+          "status": "partial_match",
+          "predicted": "Ori",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "Ori",
+            "name": "Orion",
+            "confidence": 0.7912,
+            "match_score": 0.7912,
+            "matched_stars": 13,
+            "total_catalog_stars": 21,
+            "visible_catalog_stars": 19,
+            "coverage": 0.619,
+            "visible_coverage": 0.6842,
+            "matched_edges_count": 13,
+            "total_catalog_edges": 24,
+            "edge_coverage": 0.5417,
+            "rms_error_px": 3.357,
+            "norm_rms_error": 0.00502,
+            "p_chance": 0.023323,
+            "log10_nfa": -8.778,
+            "flux_rank_score": 0.9863,
+            "scale_px_per_rad": 1212.42,
+            "rotation_deg": 5.58,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "Ori",
+              "confidence": 0.7912,
+              "matched_stars": 13,
+              "visible_catalog_stars": 19,
+              "log10_nfa": -8.778,
+              "rms_error_px": 3.357,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "UMa",
+              "confidence": 0.3614,
+              "matched_stars": 8,
+              "visible_catalog_stars": 18,
+              "log10_nfa": -1.78,
+              "rms_error_px": 4.321,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Cas",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 4,
+              "log10_nfa": 0.686,
+              "rms_error_px": 2.663,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.69)"
+            }
+          ],
+          "latency_ms": 9948.985
+        },
+        {
+          "image": "ursa_major_opo0706b.jpg",
+          "expected": "UMa",
+          "detected_stars": 500,
+          "status": "full_match",
+          "predicted": "UMa",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "UMa",
+            "name": "Ursa Major",
+            "confidence": 0.8809,
+            "match_score": 0.8809,
+            "matched_stars": 11,
+            "total_catalog_stars": 18,
+            "visible_catalog_stars": 12,
+            "coverage": 0.6111,
+            "visible_coverage": 0.9167,
+            "matched_edges_count": 11,
+            "total_catalog_edges": 19,
+            "edge_coverage": 0.5789,
+            "rms_error_px": 2.071,
+            "norm_rms_error": 0.00228,
+            "p_chance": 0.023395,
+            "log10_nfa": -6.335,
+            "flux_rank_score": 0.9614,
+            "scale_px_per_rad": 1071.01,
+            "rotation_deg": 65.14,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "UMa",
+              "confidence": 0.8809,
+              "matched_stars": 11,
+              "visible_catalog_stars": 12,
+              "log10_nfa": -6.335,
+              "rms_error_px": 2.071,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Lyr",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 5,
+              "log10_nfa": -1.271,
+              "rms_error_px": 5.066,
+              "rejection_reason": "excessive_geometric_residual (rms=5.07px, norm=0.0062)"
+            },
+            {
+              "iau_code": "Aql",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 6,
+              "log10_nfa": 0.808,
+              "rms_error_px": 4.742,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.81)"
+            }
+          ],
+          "latency_ms": 4213.919
+        },
+        {
+          "image": "ursa_minor_heic0401g.jpg",
+          "expected": "UMi",
+          "detected_stars": 500,
+          "status": "full_match",
+          "predicted": "UMi",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "UMi",
+            "name": "Ursa Minor",
+            "confidence": 0.6982,
+            "match_score": 0.6982,
+            "matched_stars": 6,
+            "total_catalog_stars": 7,
+            "visible_catalog_stars": 7,
+            "coverage": 0.8571,
+            "visible_coverage": 0.8571,
+            "matched_edges_count": 5,
+            "total_catalog_edges": 7,
+            "edge_coverage": 0.7143,
+            "rms_error_px": 0.816,
+            "norm_rms_error": 0.00295,
+            "p_chance": 0.010021,
+            "log10_nfa": -2.835,
+            "flux_rank_score": 0.9857,
+            "scale_px_per_rad": 831.38,
+            "rotation_deg": 18.04,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "UMi",
+              "confidence": 0.6982,
+              "matched_stars": 6,
+              "visible_catalog_stars": 7,
+              "log10_nfa": -2.835,
+              "rms_error_px": 0.816,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "UMa",
+              "confidence": 0.5577,
+              "matched_stars": 8,
+              "visible_catalog_stars": 13,
+              "log10_nfa": -2.236,
+              "rms_error_px": 2.849,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Ori",
+              "confidence": 0.39,
+              "matched_stars": 6,
+              "visible_catalog_stars": 9,
+              "log10_nfa": 0.645,
+              "rms_error_px": 4.531,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.64)"
+            }
+          ],
+          "latency_ms": 4632.662
+        }
+      ]
+    },
+    "CV2_AdaptiveTopHat": {
+      "available": true,
+      "unavailable_reason": null,
+      "n_images": 5,
+      "top1_correct": 4,
+      "top1_accuracy": 0.8,
+      "topk_recall": 1.0,
+      "median_total_ms": 4652.7,
+      "per_image": [
+        {
+          "image": "cassiopeia_opo0613c.jpg",
+          "expected": "Cas",
+          "detected_stars": 250,
+          "status": "full_match",
+          "predicted": "Cas",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "Cas",
+            "name": "Cassiopeia",
+            "confidence": 0.6718,
+            "match_score": 0.6718,
+            "matched_stars": 5,
+            "total_catalog_stars": 5,
+            "visible_catalog_stars": 5,
+            "coverage": 1.0,
+            "visible_coverage": 1.0,
+            "matched_edges_count": 4,
+            "total_catalog_edges": 4,
+            "edge_coverage": 1.0,
+            "rms_error_px": 0.507,
+            "norm_rms_error": 0.00179,
+            "p_chance": 0.013635,
+            "log10_nfa": -1.718,
+            "flux_rank_score": 0.525,
+            "scale_px_per_rad": 1217.97,
+            "rotation_deg": -59.47,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "Cas",
+              "confidence": 0.6718,
+              "matched_stars": 5,
+              "visible_catalog_stars": 5,
+              "log10_nfa": -1.718,
+              "rms_error_px": 0.507,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Ori",
+              "confidence": 0.2757,
+              "matched_stars": 7,
+              "visible_catalog_stars": 21,
+              "log10_nfa": -0.743,
+              "rms_error_px": 2.819,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "UMa",
+              "confidence": 0.2614,
+              "matched_stars": 7,
+              "visible_catalog_stars": 18,
+              "log10_nfa": -0.403,
+              "rms_error_px": 4.285,
+              "rejection_reason": null
+            }
+          ],
+          "latency_ms": 4652.697
+        },
+        {
+          "image": "cygnus_heic0720c.jpg",
+          "expected": "Cyg",
+          "detected_stars": 250,
+          "status": "partial_match",
+          "predicted": "Aql",
+          "correct": false,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "Aql",
+            "name": "Aquila",
+            "confidence": 0.5787,
+            "match_score": 0.5787,
+            "matched_stars": 6,
+            "total_catalog_stars": 9,
+            "visible_catalog_stars": 9,
+            "coverage": 0.6667,
+            "visible_coverage": 0.6667,
+            "matched_edges_count": 4,
+            "total_catalog_edges": 8,
+            "edge_coverage": 0.5,
+            "rms_error_px": 0.753,
+            "norm_rms_error": 0.00378,
+            "p_chance": 0.007461,
+            "log10_nfa": -2.178,
+            "flux_rank_score": 1.0,
+            "scale_px_per_rad": 473.06,
+            "rotation_deg": -68.89,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "Aql",
+              "confidence": 0.5787,
+              "matched_stars": 6,
+              "visible_catalog_stars": 9,
+              "log10_nfa": -2.178,
+              "rms_error_px": 0.753,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Tau",
+              "confidence": 0.39,
+              "matched_stars": 6,
+              "visible_catalog_stars": 10,
+              "log10_nfa": 0.119,
+              "rms_error_px": 4.306,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.12)"
+            },
+            {
+              "iau_code": "UMi",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 7,
+              "log10_nfa": 0.178,
+              "rms_error_px": 4.846,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.18)"
+            }
+          ],
+          "latency_ms": 4760.065
+        },
+        {
+          "image": "orion_opo0205b.jpg",
+          "expected": "Ori",
+          "detected_stars": 250,
+          "status": "partial_match",
+          "predicted": "Ori",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "Ori",
+            "name": "Orion",
+            "confidence": 0.7641,
+            "match_score": 0.7641,
+            "matched_stars": 13,
+            "total_catalog_stars": 21,
+            "visible_catalog_stars": 19,
+            "coverage": 0.619,
+            "visible_coverage": 0.6842,
+            "matched_edges_count": 13,
+            "total_catalog_edges": 24,
+            "edge_coverage": 0.5417,
+            "rms_error_px": 3.14,
+            "norm_rms_error": 0.0047,
+            "p_chance": 0.023323,
+            "log10_nfa": -8.778,
+            "flux_rank_score": 0.7198,
+            "scale_px_per_rad": 1211.47,
+            "rotation_deg": 5.6,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "Ori",
+              "confidence": 0.7641,
+              "matched_stars": 13,
+              "visible_catalog_stars": 19,
+              "log10_nfa": -8.778,
+              "rms_error_px": 3.14,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "UMa",
+              "confidence": 0.3741,
+              "matched_stars": 8,
+              "visible_catalog_stars": 18,
+              "log10_nfa": -1.78,
+              "rms_error_px": 4.254,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Tau",
+              "confidence": 0.39,
+              "matched_stars": 6,
+              "visible_catalog_stars": 9,
+              "log10_nfa": -0.069,
+              "rms_error_px": 3.771,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=-0.07)"
+            }
+          ],
+          "latency_ms": 4861.685
+        },
+        {
+          "image": "ursa_major_opo0706b.jpg",
+          "expected": "UMa",
+          "detected_stars": 250,
+          "status": "full_match",
+          "predicted": "UMa",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "UMa",
+            "name": "Ursa Major",
+            "confidence": 0.857,
+            "match_score": 0.857,
+            "matched_stars": 11,
+            "total_catalog_stars": 18,
+            "visible_catalog_stars": 12,
+            "coverage": 0.6111,
+            "visible_coverage": 0.9167,
+            "matched_edges_count": 11,
+            "total_catalog_edges": 19,
+            "edge_coverage": 0.5789,
+            "rms_error_px": 2.112,
+            "norm_rms_error": 0.00232,
+            "p_chance": 0.023395,
+            "log10_nfa": -6.335,
+            "flux_rank_score": 0.7864,
+            "scale_px_per_rad": 1070.75,
+            "rotation_deg": 65.13,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "UMa",
+              "confidence": 0.857,
+              "matched_stars": 11,
+              "visible_catalog_stars": 12,
+              "log10_nfa": -6.335,
+              "rms_error_px": 2.112,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Lyr",
+              "confidence": 0.6038,
+              "matched_stars": 5,
+              "visible_catalog_stars": 5,
+              "log10_nfa": -1.293,
+              "rms_error_px": 4.931,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Aql",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 6,
+              "log10_nfa": 0.805,
+              "rms_error_px": 4.685,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.80)"
+            }
+          ],
+          "latency_ms": 3818.876
+        },
+        {
+          "image": "ursa_minor_heic0401g.jpg",
+          "expected": "UMi",
+          "detected_stars": 250,
+          "status": "full_match",
+          "predicted": "UMi",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "UMi",
+            "name": "Ursa Minor",
+            "confidence": 0.701,
+            "match_score": 0.701,
+            "matched_stars": 6,
+            "total_catalog_stars": 7,
+            "visible_catalog_stars": 7,
+            "coverage": 0.8571,
+            "visible_coverage": 0.8571,
+            "matched_edges_count": 5,
+            "total_catalog_edges": 7,
+            "edge_coverage": 0.7143,
+            "rms_error_px": 0.826,
+            "norm_rms_error": 0.00298,
+            "p_chance": 0.010048,
+            "log10_nfa": -2.865,
+            "flux_rank_score": 1.0,
+            "scale_px_per_rad": 832.51,
+            "rotation_deg": 17.89,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "UMi",
+              "confidence": 0.701,
+              "matched_stars": 6,
+              "visible_catalog_stars": 7,
+              "log10_nfa": -2.865,
+              "rms_error_px": 0.826,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "UMa",
+              "confidence": 0.5578,
+              "matched_stars": 8,
+              "visible_catalog_stars": 13,
+              "log10_nfa": -2.236,
+              "rms_error_px": 2.868,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Tau",
+              "confidence": 0.3885,
+              "matched_stars": 6,
+              "visible_catalog_stars": 11,
+              "log10_nfa": -0.343,
+              "rms_error_px": 4.755,
+              "rejection_reason": null
+            }
+          ],
+          "latency_ms": 4156.036
+        }
+      ]
+    },
+    "CV3_MultiScaleDoG": {
+      "available": true,
+      "unavailable_reason": null,
+      "n_images": 5,
+      "top1_correct": 4,
+      "top1_accuracy": 0.8,
+      "topk_recall": 1.0,
+      "median_total_ms": 4594.91,
+      "per_image": [
+        {
+          "image": "cassiopeia_opo0613c.jpg",
+          "expected": "Cas",
+          "detected_stars": 169,
+          "status": "full_match",
+          "predicted": "Cas",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "Cas",
+            "name": "Cassiopeia",
+            "confidence": 0.7156,
+            "match_score": 0.7156,
+            "matched_stars": 5,
+            "total_catalog_stars": 5,
+            "visible_catalog_stars": 5,
+            "coverage": 1.0,
+            "visible_coverage": 1.0,
+            "matched_edges_count": 4,
+            "total_catalog_edges": 4,
+            "edge_coverage": 1.0,
+            "rms_error_px": 0.501,
+            "norm_rms_error": 0.00177,
+            "p_chance": 0.013619,
+            "log10_nfa": -1.719,
+            "flux_rank_score": 0.925,
+            "scale_px_per_rad": 1217.24,
+            "rotation_deg": -59.48,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "Cas",
+              "confidence": 0.7156,
+              "matched_stars": 5,
+              "visible_catalog_stars": 5,
+              "log10_nfa": -1.719,
+              "rms_error_px": 0.501,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Lyr",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 4,
+              "log10_nfa": 0.682,
+              "rms_error_px": 6.73,
+              "rejection_reason": "excessive_geometric_residual (rms=6.73px, norm=0.0074)"
+            },
+            {
+              "iau_code": "Leo",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 8,
+              "log10_nfa": 0.853,
+              "rms_error_px": 2.116,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.85)"
+            }
+          ],
+          "latency_ms": 4594.915
+        },
+        {
+          "image": "cygnus_heic0720c.jpg",
+          "expected": "Cyg",
+          "detected_stars": 163,
+          "status": "no_match",
+          "predicted": null,
+          "correct": false,
+          "in_top_candidates": true,
+          "best_match": null,
+          "top3": [
+            {
+              "iau_code": "Cas",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 4,
+              "log10_nfa": 0.732,
+              "rms_error_px": 4.757,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.73)"
+            },
+            {
+              "iau_code": "Lyr",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 5,
+              "log10_nfa": 0.732,
+              "rms_error_px": 4.091,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.73)"
+            },
+            {
+              "iau_code": "Aql",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 6,
+              "log10_nfa": 2.101,
+              "rms_error_px": 2.592,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=2.10)"
+            }
+          ],
+          "latency_ms": 4825.315
+        },
+        {
+          "image": "orion_opo0205b.jpg",
+          "expected": "Ori",
+          "detected_stars": 250,
+          "status": "partial_match",
+          "predicted": "Ori",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "Ori",
+            "name": "Orion",
+            "confidence": 0.7688,
+            "match_score": 0.7688,
+            "matched_stars": 12,
+            "total_catalog_stars": 21,
+            "visible_catalog_stars": 19,
+            "coverage": 0.5714,
+            "visible_coverage": 0.6316,
+            "matched_edges_count": 12,
+            "total_catalog_edges": 24,
+            "edge_coverage": 0.5,
+            "rms_error_px": 3.265,
+            "norm_rms_error": 0.00487,
+            "p_chance": 0.023323,
+            "log10_nfa": -7.1,
+            "flux_rank_score": 0.9196,
+            "scale_px_per_rad": 1213.75,
+            "rotation_deg": 5.59,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "Ori",
+              "confidence": 0.7688,
+              "matched_stars": 12,
+              "visible_catalog_stars": 19,
+              "log10_nfa": -7.1,
+              "rms_error_px": 3.265,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "UMa",
+              "confidence": 0.3177,
+              "matched_stars": 7,
+              "visible_catalog_stars": 17,
+              "log10_nfa": -0.491,
+              "rms_error_px": 4.261,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Cas",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 4,
+              "log10_nfa": 0.69,
+              "rms_error_px": 2.448,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.69)"
+            }
+          ],
+          "latency_ms": 5340.307
+        },
+        {
+          "image": "ursa_major_opo0706b.jpg",
+          "expected": "UMa",
+          "detected_stars": 250,
+          "status": "full_match",
+          "predicted": "UMa",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "UMa",
+            "name": "Ursa Major",
+            "confidence": 0.8829,
+            "match_score": 0.8829,
+            "matched_stars": 11,
+            "total_catalog_stars": 18,
+            "visible_catalog_stars": 12,
+            "coverage": 0.6111,
+            "visible_coverage": 0.9167,
+            "matched_edges_count": 11,
+            "total_catalog_edges": 19,
+            "edge_coverage": 0.5789,
+            "rms_error_px": 2.118,
+            "norm_rms_error": 0.00233,
+            "p_chance": 0.023395,
+            "log10_nfa": -6.335,
+            "flux_rank_score": 0.9818,
+            "scale_px_per_rad": 1071.23,
+            "rotation_deg": 65.15,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "UMa",
+              "confidence": 0.8829,
+              "matched_stars": 11,
+              "visible_catalog_stars": 12,
+              "log10_nfa": -6.335,
+              "rms_error_px": 2.118,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Lyr",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 5,
+              "log10_nfa": -1.257,
+              "rms_error_px": 5.145,
+              "rejection_reason": "excessive_geometric_residual (rms=5.15px, norm=0.0063)"
+            },
+            {
+              "iau_code": "Aql",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 6,
+              "log10_nfa": 0.8,
+              "rms_error_px": 4.636,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.80)"
+            }
+          ],
+          "latency_ms": 4043.544
+        },
+        {
+          "image": "ursa_minor_heic0401g.jpg",
+          "expected": "UMi",
+          "detected_stars": 95,
+          "status": "full_match",
+          "predicted": "UMi",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "UMi",
+            "name": "Ursa Minor",
+            "confidence": 0.7079,
+            "match_score": 0.7079,
+            "matched_stars": 6,
+            "total_catalog_stars": 7,
+            "visible_catalog_stars": 7,
+            "coverage": 0.8571,
+            "visible_coverage": 0.8571,
+            "matched_edges_count": 5,
+            "total_catalog_edges": 7,
+            "edge_coverage": 0.7143,
+            "rms_error_px": 0.683,
+            "norm_rms_error": 0.00247,
+            "p_chance": 0.010029,
+            "log10_nfa": -2.853,
+            "flux_rank_score": 1.0,
+            "scale_px_per_rad": 831.74,
+            "rotation_deg": 18.01,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "UMi",
+              "confidence": 0.7079,
+              "matched_stars": 6,
+              "visible_catalog_stars": 7,
+              "log10_nfa": -2.853,
+              "rms_error_px": 0.683,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "UMa",
+              "confidence": 0.5587,
+              "matched_stars": 8,
+              "visible_catalog_stars": 13,
+              "log10_nfa": -2.236,
+              "rms_error_px": 2.824,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Tau",
+              "confidence": 0.395,
+              "matched_stars": 6,
+              "visible_catalog_stars": 11,
+              "log10_nfa": -0.343,
+              "rms_error_px": 4.579,
+              "rejection_reason": null
+            }
+          ],
+          "latency_ms": 4523.415
+        }
+      ]
+    },
+    "global_threshold": {
+      "available": true,
+      "unavailable_reason": null,
+      "n_images": 5,
+      "top1_correct": 2,
+      "top1_accuracy": 0.4,
+      "topk_recall": 0.8,
+      "median_total_ms": 5218.87,
+      "per_image": [
+        {
+          "image": "cassiopeia_opo0613c.jpg",
+          "expected": "Cas",
+          "detected_stars": 250,
+          "status": "weak_candidate",
+          "predicted": "Sco",
+          "correct": false,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "Sco",
+            "name": "Scorpius",
+            "confidence": 0.3422,
+            "match_score": 0.3422,
+            "matched_stars": 7,
+            "total_catalog_stars": 13,
+            "visible_catalog_stars": 13,
+            "coverage": 0.5385,
+            "visible_coverage": 0.5385,
+            "matched_edges_count": 3,
+            "total_catalog_edges": 12,
+            "edge_coverage": 0.25,
+            "rms_error_px": 4.565,
+            "norm_rms_error": 0.0105,
+            "p_chance": 0.024523,
+            "log10_nfa": -1.216,
+            "flux_rank_score": 0.6964,
+            "scale_px_per_rad": 804.77,
+            "rotation_deg": 161.39,
+            "rejection_reason": "below_min_confidence (0.34 < 0.45)"
+          },
+          "top3": [
+            {
+              "iau_code": "Sco",
+              "confidence": 0.3422,
+              "matched_stars": 7,
+              "visible_catalog_stars": 13,
+              "log10_nfa": -1.216,
+              "rms_error_px": 4.565,
+              "rejection_reason": "below_min_confidence (0.34 < 0.45)"
+            },
+            {
+              "iau_code": "UMa",
+              "confidence": 0.2941,
+              "matched_stars": 7,
+              "visible_catalog_stars": 18,
+              "log10_nfa": -0.403,
+              "rms_error_px": 4.464,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Ori",
+              "confidence": 0.2306,
+              "matched_stars": 7,
+              "visible_catalog_stars": 21,
+              "log10_nfa": -0.696,
+              "rms_error_px": 4.017,
+              "rejection_reason": null
+            }
+          ],
+          "latency_ms": 5957.015
+        },
+        {
+          "image": "cygnus_heic0720c.jpg",
+          "expected": "Cyg",
+          "detected_stars": 97,
+          "status": "weak_candidate",
+          "predicted": "Sco",
+          "correct": false,
+          "in_top_candidates": false,
+          "best_match": {
+            "iau_code": "Sco",
+            "name": "Scorpius",
+            "confidence": 0.4054,
+            "match_score": 0.4054,
+            "matched_stars": 6,
+            "total_catalog_stars": 13,
+            "visible_catalog_stars": 13,
+            "coverage": 0.4615,
+            "visible_coverage": 0.4615,
+            "matched_edges_count": 4,
+            "total_catalog_edges": 12,
+            "edge_coverage": 0.3333,
+            "rms_error_px": 1.369,
+            "norm_rms_error": 0.00761,
+            "p_chance": 0.00607,
+            "log10_nfa": -1.668,
+            "flux_rank_score": 0.6857,
+            "scale_px_per_rad": 333.02,
+            "rotation_deg": -42.47,
+            "rejection_reason": "below_min_confidence (0.41 < 0.45)"
+          },
+          "top3": [
+            {
+              "iau_code": "Sco",
+              "confidence": 0.4054,
+              "matched_stars": 6,
+              "visible_catalog_stars": 13,
+              "log10_nfa": -1.668,
+              "rms_error_px": 1.369,
+              "rejection_reason": "below_min_confidence (0.41 < 0.45)"
+            },
+            {
+              "iau_code": "Tau",
+              "confidence": 0.3381,
+              "matched_stars": 6,
+              "visible_catalog_stars": 12,
+              "log10_nfa": -1.062,
+              "rms_error_px": 2.187,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Ori",
+              "confidence": 0.2935,
+              "matched_stars": 8,
+              "visible_catalog_stars": 21,
+              "log10_nfa": -1.175,
+              "rms_error_px": 4.443,
+              "rejection_reason": null
+            }
+          ],
+          "latency_ms": 5218.873
+        },
+        {
+          "image": "orion_opo0205b.jpg",
+          "expected": "Ori",
+          "detected_stars": 250,
+          "status": "partial_match",
+          "predicted": "Ori",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "Ori",
+            "name": "Orion",
+            "confidence": 0.5976,
+            "match_score": 0.5976,
+            "matched_stars": 10,
+            "total_catalog_stars": 21,
+            "visible_catalog_stars": 19,
+            "coverage": 0.4762,
+            "visible_coverage": 0.5263,
+            "matched_edges_count": 6,
+            "total_catalog_edges": 24,
+            "edge_coverage": 0.25,
+            "rms_error_px": 3.451,
+            "norm_rms_error": 0.00513,
+            "p_chance": 0.023323,
+            "log10_nfa": -4.02,
+            "flux_rank_score": 0.9697,
+            "scale_px_per_rad": 1218.84,
+            "rotation_deg": 5.69,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "Ori",
+              "confidence": 0.5976,
+              "matched_stars": 10,
+              "visible_catalog_stars": 19,
+              "log10_nfa": -4.02,
+              "rms_error_px": 3.451,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Sco",
+              "confidence": 0.3761,
+              "matched_stars": 7,
+              "visible_catalog_stars": 13,
+              "log10_nfa": -1.304,
+              "rms_error_px": 3.97,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "UMa",
+              "confidence": 0.3533,
+              "matched_stars": 7,
+              "visible_catalog_stars": 17,
+              "log10_nfa": -0.491,
+              "rms_error_px": 2.951,
+              "rejection_reason": null
+            }
+          ],
+          "latency_ms": 6991.761
+        },
+        {
+          "image": "ursa_major_opo0706b.jpg",
+          "expected": "UMa",
+          "detected_stars": 250,
+          "status": "full_match",
+          "predicted": "UMa",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "UMa",
+            "name": "Ursa Major",
+            "confidence": 0.885,
+            "match_score": 0.885,
+            "matched_stars": 11,
+            "total_catalog_stars": 18,
+            "visible_catalog_stars": 12,
+            "coverage": 0.6111,
+            "visible_coverage": 0.9167,
+            "matched_edges_count": 11,
+            "total_catalog_edges": 19,
+            "edge_coverage": 0.5789,
+            "rms_error_px": 2.076,
+            "norm_rms_error": 0.00228,
+            "p_chance": 0.023395,
+            "log10_nfa": -6.335,
+            "flux_rank_score": 0.9932,
+            "scale_px_per_rad": 1070.8,
+            "rotation_deg": 65.12,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "UMa",
+              "confidence": 0.885,
+              "matched_stars": 11,
+              "visible_catalog_stars": 12,
+              "log10_nfa": -6.335,
+              "rms_error_px": 2.076,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Lyr",
+              "confidence": 0.5964,
+              "matched_stars": 5,
+              "visible_catalog_stars": 5,
+              "log10_nfa": -1.262,
+              "rms_error_px": 4.848,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Sco",
+              "confidence": 0.3514,
+              "matched_stars": 7,
+              "visible_catalog_stars": 13,
+              "log10_nfa": -1.298,
+              "rms_error_px": 4.318,
+              "rejection_reason": null
+            }
+          ],
+          "latency_ms": 3608.959
+        },
+        {
+          "image": "ursa_minor_heic0401g.jpg",
+          "expected": "UMi",
+          "detected_stars": 114,
+          "status": "no_match",
+          "predicted": null,
+          "correct": false,
+          "in_top_candidates": true,
+          "best_match": null,
+          "top3": [
+            {
+              "iau_code": "Cas",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 4,
+              "log10_nfa": 0.569,
+              "rms_error_px": 2.593,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.57)"
+            },
+            {
+              "iau_code": "Leo",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 6,
+              "log10_nfa": 0.632,
+              "rms_error_px": 6.598,
+              "rejection_reason": "excessive_geometric_residual (rms=6.60px, norm=0.0071)"
+            },
+            {
+              "iau_code": "UMi",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 7,
+              "log10_nfa": 1.405,
+              "rms_error_px": 2.997,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=1.41)"
+            }
+          ],
+          "latency_ms": 4456.844
+        }
+      ]
+    },
+    "hybrid": {
+      "available": true,
+      "unavailable_reason": null,
+      "n_images": 5,
+      "top1_correct": 4,
+      "top1_accuracy": 0.8,
+      "topk_recall": 1.0,
+      "median_total_ms": 4962.27,
+      "per_image": [
+        {
+          "image": "cassiopeia_opo0613c.jpg",
+          "expected": "Cas",
+          "detected_stars": 500,
+          "status": "full_match",
+          "predicted": "Cas",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "Cas",
+            "name": "Cassiopeia",
+            "confidence": 0.7287,
+            "match_score": 0.7287,
+            "matched_stars": 5,
+            "total_catalog_stars": 5,
+            "visible_catalog_stars": 5,
+            "coverage": 1.0,
+            "visible_coverage": 1.0,
+            "matched_edges_count": 4,
+            "total_catalog_edges": 4,
+            "edge_coverage": 1.0,
+            "rms_error_px": 0.346,
+            "norm_rms_error": 0.00122,
+            "p_chance": 0.013615,
+            "log10_nfa": -1.711,
+            "flux_rank_score": 0.975,
+            "scale_px_per_rad": 1217.04,
+            "rotation_deg": -59.55,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "Cas",
+              "confidence": 0.7287,
+              "matched_stars": 5,
+              "visible_catalog_stars": 5,
+              "log10_nfa": -1.711,
+              "rms_error_px": 0.346,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "UMa",
+              "confidence": 0.2676,
+              "matched_stars": 7,
+              "visible_catalog_stars": 18,
+              "log10_nfa": -0.403,
+              "rms_error_px": 4.285,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Lyr",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 4,
+              "log10_nfa": 0.712,
+              "rms_error_px": 6.505,
+              "rejection_reason": "excessive_geometric_residual (rms=6.50px, norm=0.0072)"
+            }
+          ],
+          "latency_ms": 5072.918
+        },
+        {
+          "image": "cygnus_heic0720c.jpg",
+          "expected": "Cyg",
+          "detected_stars": 500,
+          "status": "no_match",
+          "predicted": null,
+          "correct": false,
+          "in_top_candidates": true,
+          "best_match": null,
+          "top3": [
+            {
+              "iau_code": "Lyr",
+              "confidence": 0.39,
+              "matched_stars": 4,
+              "visible_catalog_stars": 5,
+              "log10_nfa": 0.583,
+              "rms_error_px": 1.919,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.58)"
+            },
+            {
+              "iau_code": "Leo",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 7,
+              "log10_nfa": 0.94,
+              "rms_error_px": 4.652,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.94)"
+            },
+            {
+              "iau_code": "Cyg",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 8,
+              "log10_nfa": 1.086,
+              "rms_error_px": 3.837,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=1.09)"
+            }
+          ],
+          "latency_ms": 4962.265
+        },
+        {
+          "image": "orion_opo0205b.jpg",
+          "expected": "Ori",
+          "detected_stars": 430,
+          "status": "partial_match",
+          "predicted": "Ori",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "Ori",
+            "name": "Orion",
+            "confidence": 0.7909,
+            "match_score": 0.7909,
+            "matched_stars": 13,
+            "total_catalog_stars": 21,
+            "visible_catalog_stars": 19,
+            "coverage": 0.619,
+            "visible_coverage": 0.6842,
+            "matched_edges_count": 13,
+            "total_catalog_edges": 24,
+            "edge_coverage": 0.5417,
+            "rms_error_px": 3.279,
+            "norm_rms_error": 0.00491,
+            "p_chance": 0.023323,
+            "log10_nfa": -8.778,
+            "flux_rank_score": 0.9698,
+            "scale_px_per_rad": 1210.53,
+            "rotation_deg": 5.59,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "Ori",
+              "confidence": 0.7909,
+              "matched_stars": 13,
+              "visible_catalog_stars": 19,
+              "log10_nfa": -8.778,
+              "rms_error_px": 3.279,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "UMa",
+              "confidence": 0.3681,
+              "matched_stars": 8,
+              "visible_catalog_stars": 18,
+              "log10_nfa": -1.78,
+              "rms_error_px": 4.285,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Leo",
+              "confidence": 0.3447,
+              "matched_stars": 6,
+              "visible_catalog_stars": 9,
+              "log10_nfa": -0.693,
+              "rms_error_px": 4.995,
+              "rejection_reason": null
+            }
+          ],
+          "latency_ms": 6000.383
+        },
+        {
+          "image": "ursa_major_opo0706b.jpg",
+          "expected": "UMa",
+          "detected_stars": 487,
+          "status": "full_match",
+          "predicted": "UMa",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "UMa",
+            "name": "Ursa Major",
+            "confidence": 0.8806,
+            "match_score": 0.8806,
+            "matched_stars": 11,
+            "total_catalog_stars": 18,
+            "visible_catalog_stars": 12,
+            "coverage": 0.6111,
+            "visible_coverage": 0.9167,
+            "matched_edges_count": 11,
+            "total_catalog_edges": 19,
+            "edge_coverage": 0.5789,
+            "rms_error_px": 2.089,
+            "norm_rms_error": 0.0023,
+            "p_chance": 0.023395,
+            "log10_nfa": -6.335,
+            "flux_rank_score": 0.9614,
+            "scale_px_per_rad": 1070.98,
+            "rotation_deg": 65.13,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "UMa",
+              "confidence": 0.8806,
+              "matched_stars": 11,
+              "visible_catalog_stars": 12,
+              "log10_nfa": -6.335,
+              "rms_error_px": 2.089,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Lyr",
+              "confidence": 0.5969,
+              "matched_stars": 5,
+              "visible_catalog_stars": 5,
+              "log10_nfa": -1.262,
+              "rms_error_px": 4.957,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Aql",
+              "confidence": 0.39,
+              "matched_stars": 5,
+              "visible_catalog_stars": 6,
+              "log10_nfa": 0.805,
+              "rms_error_px": 4.748,
+              "rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=0.80)"
+            }
+          ],
+          "latency_ms": 4549.878
+        },
+        {
+          "image": "ursa_minor_heic0401g.jpg",
+          "expected": "UMi",
+          "detected_stars": 476,
+          "status": "full_match",
+          "predicted": "UMi",
+          "correct": true,
+          "in_top_candidates": true,
+          "best_match": {
+            "iau_code": "UMi",
+            "name": "Ursa Minor",
+            "confidence": 0.6998,
+            "match_score": 0.6998,
+            "matched_stars": 6,
+            "total_catalog_stars": 7,
+            "visible_catalog_stars": 7,
+            "coverage": 0.8571,
+            "visible_coverage": 0.8571,
+            "matched_edges_count": 5,
+            "total_catalog_edges": 7,
+            "edge_coverage": 0.7143,
+            "rms_error_px": 0.823,
+            "norm_rms_error": 0.00297,
+            "p_chance": 0.010033,
+            "log10_nfa": -2.867,
+            "flux_rank_score": 0.9857,
+            "scale_px_per_rad": 831.88,
+            "rotation_deg": 17.96,
+            "rejection_reason": null
+          },
+          "top3": [
+            {
+              "iau_code": "UMi",
+              "confidence": 0.6998,
+              "matched_stars": 6,
+              "visible_catalog_stars": 7,
+              "log10_nfa": -2.867,
+              "rms_error_px": 0.823,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "UMa",
+              "confidence": 0.5575,
+              "matched_stars": 8,
+              "visible_catalog_stars": 13,
+              "log10_nfa": -2.236,
+              "rms_error_px": 2.858,
+              "rejection_reason": null
+            },
+            {
+              "iau_code": "Tau",
+              "confidence": 0.3869,
+              "matched_stars": 6,
+              "visible_catalog_stars": 11,
+              "log10_nfa": -0.343,
+              "rms_error_px": 4.846,
+              "rejection_reason": null
+            }
+          ],
+          "latency_ms": 4732.684
+        }
+      ]
+    },
+    "dl": {
+      "available": false,
+      "unavailable_reason": "No trained PyTorch checkpoint path provided.",
+      "n_images": 5,
+      "top1_correct": null,
+      "top1_accuracy": null,
+      "topk_recall": null,
+      "median_total_ms": null,
+      "per_image": [
+        {
+          "image": "cassiopeia_opo0613c.jpg",
+          "expected": "Cas",
+          "status": "detector_unavailable",
+          "available": false,
+          "unavailable_reason": "No trained PyTorch checkpoint path provided."
+        },
+        {
+          "image": "cygnus_heic0720c.jpg",
+          "expected": "Cyg",
+          "status": "detector_unavailable",
+          "available": false,
+          "unavailable_reason": "No trained PyTorch checkpoint path provided."
+        },
+        {
+          "image": "orion_opo0205b.jpg",
+          "expected": "Ori",
+          "status": "detector_unavailable",
+          "available": false,
+          "unavailable_reason": "No trained PyTorch checkpoint path provided."
+        },
+        {
+          "image": "ursa_major_opo0706b.jpg",
+          "expected": "UMa",
+          "status": "detector_unavailable",
+          "available": false,
+          "unavailable_reason": "No trained PyTorch checkpoint path provided."
+        },
+        {
+          "image": "ursa_minor_heic0401g.jpg",
+          "expected": "UMi",
+          "status": "detector_unavailable",
+          "available": false,
+          "unavailable_reason": "No trained PyTorch checkpoint path provided."
+        }
+      ]
+    }
+  },
+  "ztf_held_out_test_split": {
+    "CV4_AdaptiveHybridStarDetector": {
+      "available": true,
+      "n_images": 4,
+      "detection_precision": 0.4076,
+      "detection_recall": 0.6084,
+      "detection_f1": 0.4882,
+      "localization_rmse_px": 0.388,
+      "false_positive_recognitions": 0,
+      "false_positive_rate": 0.0,
+      "median_total_ms": 4119.61,
+      "per_sample": [
+        {
+          "image_id": "ztf_f01_ngp_f000626_zg_c12_q2",
+          "det_tp": 20,
+          "det_fp": 15,
+          "det_fn": 2,
+          "det_f1": 0.7018,
+          "det_rmse_px": 0.3,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": "Cyg",
+          "top_rejection_reason": "excessive_geometric_residual (rms=5.32px, norm=0.0086)"
+        },
+        {
+          "image_id": "ztf_f11_peg_f000548_zg_c16_q1",
+          "det_tp": 81,
+          "det_fp": 232,
+          "det_fn": 2,
+          "det_f1": 0.4091,
+          "det_rmse_px": 0.538,
+          "recognition_status": "weak_candidate",
+          "false_positive_match": false,
+          "predicted": "Cyg",
+          "top_candidate": "Cyg",
+          "top_rejection_reason": "below_min_confidence (0.31 < 0.45)"
+        },
+        {
+          "image_id": "ztf_f15_tau_f001604_zg_c12_q2",
+          "det_tp": 110,
+          "det_fp": 97,
+          "det_fn": 109,
+          "det_f1": 0.5164,
+          "det_rmse_px": 0.356,
+          "recognition_status": "weak_candidate",
+          "false_positive_match": false,
+          "predicted": "Tau",
+          "top_candidate": "Tau",
+          "top_rejection_reason": "below_min_confidence (0.39 < 0.45)"
+        },
+        {
+          "image_id": "ztf_f20_hya_f000364_zg_c09_q2",
+          "det_tp": 78,
+          "det_fp": 76,
+          "det_fn": 73,
+          "det_f1": 0.5115,
+          "det_rmse_px": 0.238,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": null,
+          "top_rejection_reason": "No non-degenerate star triangles could be formed."
+        }
+      ]
+    },
+    "CV2_AdaptiveTopHat": {
+      "available": true,
+      "n_images": 4,
+      "detection_precision": 0.6205,
+      "detection_recall": 0.2168,
+      "detection_f1": 0.3214,
+      "localization_rmse_px": 1.469,
+      "false_positive_recognitions": 0,
+      "false_positive_rate": 0.0,
+      "median_total_ms": 1058.31,
+      "per_sample": [
+        {
+          "image_id": "ztf_f01_ngp_f000626_zg_c12_q2",
+          "det_tp": 9,
+          "det_fp": 1,
+          "det_fn": 13,
+          "det_f1": 0.5625,
+          "det_rmse_px": 1.002,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": "Ori",
+          "top_rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=1.16)"
+        },
+        {
+          "image_id": "ztf_f11_peg_f000548_zg_c16_q1",
+          "det_tp": 80,
+          "det_fp": 58,
+          "det_fn": 3,
+          "det_f1": 0.724,
+          "det_rmse_px": 1.551,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": "UMi",
+          "top_rejection_reason": "chance_alignment_nfa_exceeded (log10_nfa=1.61)"
+        },
+        {
+          "image_id": "ztf_f15_tau_f001604_zg_c12_q2",
+          "det_tp": 11,
+          "det_fp": 3,
+          "det_fn": 208,
+          "det_f1": 0.0944,
+          "det_rmse_px": 1.256,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": "UMa",
+          "top_rejection_reason": "excessive_geometric_residual (rms=6.67px, norm=0.0029)"
+        },
+        {
+          "image_id": "ztf_f20_hya_f000364_zg_c09_q2",
+          "det_tp": 3,
+          "det_fp": 1,
+          "det_fn": 148,
+          "det_f1": 0.0387,
+          "det_rmse_px": 1.06,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": null,
+          "top_rejection_reason": "No catalog constellation passed geometric triangle verification."
+        }
+      ]
+    },
+    "CV3_MultiScaleDoG": {
+      "available": true,
+      "n_images": 4,
+      "detection_precision": 0.4204,
+      "detection_recall": 0.2168,
+      "detection_f1": 0.2861,
+      "localization_rmse_px": 0.571,
+      "false_positive_recognitions": 0,
+      "false_positive_rate": 0.0,
+      "median_total_ms": 3466.03,
+      "per_sample": [
+        {
+          "image_id": "ztf_f01_ngp_f000626_zg_c12_q2",
+          "det_tp": 8,
+          "det_fp": 8,
+          "det_fn": 14,
+          "det_f1": 0.4211,
+          "det_rmse_px": 0.404,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": "UMa",
+          "top_rejection_reason": "below_min_confidence (0.17 < 0.45)"
+        },
+        {
+          "image_id": "ztf_f11_peg_f000548_zg_c16_q1",
+          "det_tp": 79,
+          "det_fp": 10,
+          "det_fn": 4,
+          "det_f1": 0.9186,
+          "det_rmse_px": 0.514,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": "Cas",
+          "top_rejection_reason": "excessive_geometric_residual (rms=6.25px, norm=0.0066)"
+        },
+        {
+          "image_id": "ztf_f15_tau_f001604_zg_c12_q2",
+          "det_tp": 13,
+          "det_fp": 84,
+          "det_fn": 206,
+          "det_f1": 0.0823,
+          "det_rmse_px": 0.928,
+          "recognition_status": "weak_candidate",
+          "false_positive_match": false,
+          "predicted": "Tau",
+          "top_candidate": "Tau",
+          "top_rejection_reason": "below_min_confidence (0.43 < 0.45)"
+        },
+        {
+          "image_id": "ztf_f20_hya_f000364_zg_c09_q2",
+          "det_tp": 3,
+          "det_fp": 40,
+          "det_fn": 148,
+          "det_f1": 0.0309,
+          "det_rmse_px": 0.305,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": null,
+          "top_rejection_reason": "No non-degenerate star triangles could be formed."
+        }
+      ]
+    },
+    "global_threshold": {
+      "available": true,
+      "n_images": 4,
+      "detection_precision": 0.6121,
+      "detection_recall": 0.2126,
+      "detection_f1": 0.3156,
+      "localization_rmse_px": 2.158,
+      "false_positive_recognitions": 0,
+      "false_positive_rate": 0.0,
+      "median_total_ms": 901.71,
+      "per_sample": [
+        {
+          "image_id": "ztf_f01_ngp_f000626_zg_c12_q2",
+          "det_tp": 7,
+          "det_fp": 1,
+          "det_fn": 15,
+          "det_f1": 0.4667,
+          "det_rmse_px": 1.763,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": "UMa",
+          "top_rejection_reason": "excessive_geometric_residual (rms=6.38px, norm=0.0048)"
+        },
+        {
+          "image_id": "ztf_f11_peg_f000548_zg_c16_q1",
+          "det_tp": 79,
+          "det_fp": 61,
+          "det_fn": 4,
+          "det_f1": 0.7085,
+          "det_rmse_px": 2.241,
+          "recognition_status": "weak_candidate",
+          "false_positive_match": false,
+          "predicted": "UMa",
+          "top_candidate": "UMa",
+          "top_rejection_reason": "below_min_confidence (0.32 < 0.45)"
+        },
+        {
+          "image_id": "ztf_f15_tau_f001604_zg_c12_q2",
+          "det_tp": 12,
+          "det_fp": 2,
+          "det_fn": 207,
+          "det_f1": 0.103,
+          "det_rmse_px": 1.843,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": "UMa",
+          "top_rejection_reason": "excessive_geometric_residual (rms=6.53px, norm=0.0028)"
+        },
+        {
+          "image_id": "ztf_f20_hya_f000364_zg_c09_q2",
+          "det_tp": 3,
+          "det_fp": 0,
+          "det_fn": 148,
+          "det_f1": 0.039,
+          "det_rmse_px": 1.908,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": null,
+          "top_rejection_reason": "Detected 3 stars; at least 4 stars are required for geometric matching."
+        }
+      ]
+    },
+    "hybrid": {
+      "available": true,
+      "n_images": 4,
+      "detection_precision": 0.4129,
+      "detection_recall": 0.6042,
+      "detection_f1": 0.4906,
+      "localization_rmse_px": 0.706,
+      "false_positive_recognitions": 1,
+      "false_positive_rate": 0.25,
+      "median_total_ms": 4301.4,
+      "per_sample": [
+        {
+          "image_id": "ztf_f01_ngp_f000626_zg_c12_q2",
+          "det_tp": 20,
+          "det_fp": 15,
+          "det_fn": 2,
+          "det_f1": 0.7018,
+          "det_rmse_px": 0.512,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": "Cyg",
+          "top_rejection_reason": "excessive_geometric_residual (rms=5.38px, norm=0.0087)"
+        },
+        {
+          "image_id": "ztf_f11_peg_f000548_zg_c16_q1",
+          "det_tp": 80,
+          "det_fp": 227,
+          "det_fn": 3,
+          "det_f1": 0.4103,
+          "det_rmse_px": 1.194,
+          "recognition_status": "no_match",
+          "false_positive_match": false,
+          "predicted": null,
+          "top_candidate": "Cas",
+          "top_rejection_reason": "excessive_geometric_residual (rms=6.13px, norm=0.0065)"
+        },
+        {
+          "image_id": "ztf_f15_tau_f001604_zg_c12_q2",
+          "det_tp": 109,
+          "det_fp": 94,
+          "det_fn": 110,
+          "det_f1": 0.5166,
+          "det_rmse_px": 0.41,
+          "recognition_status": "partial_match",
+          "false_positive_match": true,
+          "predicted": "UMa",
+          "top_candidate": "UMa",
+          "top_rejection_reason": null
+        },
+        {
+          "image_id": "ztf_f20_hya_f000364_zg_c09_q2",
+          "det_tp": 78,
+          "det_fp": 72,
+          "det_fn": 73,
+          "det_f1": 0.5183,
+          "det_rmse_px": 0.266,
+          "recognition_status": "weak_candidate",
+          "false_positive_match": false,
+          "predicted": "Cyg",
+          "top_candidate": "Cyg",
+          "top_rejection_reason": "below_min_confidence (0.37 < 0.45)"
+        }
+      ]
+    },
+    "dl": {
+      "available": false,
+      "unavailable_reason": "No trained PyTorch checkpoint path provided.",
+      "n_images": 4
+    }
+  },
+  "controlled_synthetic_robustness": {
+    "clean_rot35_scale1.0": {
+      "passed": 5,
+      "total": 5,
+      "accuracy": 1.0,
+      "details": [
+        {
+          "expected": "Ori",
+          "predicted": "Ori",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "UMa",
+          "predicted": "UMa",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "UMi",
+          "predicted": "UMi",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "Cas",
+          "predicted": "Cas",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "Cyg",
+          "predicted": "Cyg",
+          "status": "full_match",
+          "correct": true
+        }
+      ]
+    },
+    "rot_142_scale_0.65": {
+      "passed": 5,
+      "total": 5,
+      "accuracy": 1.0,
+      "details": [
+        {
+          "expected": "Ori",
+          "predicted": "Ori",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "UMa",
+          "predicted": "UMa",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "UMi",
+          "predicted": "UMi",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "Cas",
+          "predicted": "Cas",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "Cyg",
+          "predicted": "Cyg",
+          "status": "full_match",
+          "correct": true
+        }
+      ]
+    },
+    "partial_crop_65pct": {
+      "passed": 3,
+      "total": 5,
+      "accuracy": 0.6,
+      "details": [
+        {
+          "expected": "Ori",
+          "predicted": "Ori",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "UMa",
+          "predicted": "UMa",
+          "status": "partial_match",
+          "correct": true
+        },
+        {
+          "expected": "UMi",
+          "predicted": "UMi",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "Cas",
+          "predicted": "Cyg",
+          "status": "weak_candidate",
+          "correct": false
+        },
+        {
+          "expected": "Cyg",
+          "predicted": null,
+          "status": "no_match",
+          "correct": false
+        }
+      ]
+    },
+    "high_noise_std12": {
+      "passed": 5,
+      "total": 5,
+      "accuracy": 1.0,
+      "details": [
+        {
+          "expected": "Ori",
+          "predicted": "Ori",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "UMa",
+          "predicted": "UMa",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "UMi",
+          "predicted": "UMi",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "Cas",
+          "predicted": "Cas",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "Cyg",
+          "predicted": "Cyg",
+          "status": "full_match",
+          "correct": true
+        }
+      ]
+    },
+    "gaussian_blur_1.6": {
+      "passed": 5,
+      "total": 5,
+      "accuracy": 1.0,
+      "details": [
+        {
+          "expected": "Ori",
+          "predicted": "Ori",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "UMa",
+          "predicted": "UMa",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "UMi",
+          "predicted": "UMi",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "Cas",
+          "predicted": "Cas",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "Cyg",
+          "predicted": "Cyg",
+          "status": "full_match",
+          "correct": true
+        }
+      ]
+    },
+    "low_contrast_gain0.55": {
+      "passed": 5,
+      "total": 5,
+      "accuracy": 1.0,
+      "details": [
+        {
+          "expected": "Ori",
+          "predicted": "Ori",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "UMa",
+          "predicted": "UMa",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "UMi",
+          "predicted": "UMi",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "Cas",
+          "predicted": "Cas",
+          "status": "full_match",
+          "correct": true
+        },
+        {
+          "expected": "Cyg",
+          "predicted": "Cyg",
+          "status": "full_match",
+          "correct": true
+        }
+      ]
+    },
+    "synthetic_random_25_stars_rejected": {
+      "status": "no_match",
+      "rejected": true
+    }
+  },
+  "total_runtime_sec": 338.21
+}

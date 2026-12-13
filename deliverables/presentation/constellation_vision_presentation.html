@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constellation Vision — Capstone Presentation</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --card: #10182b;
+      --border: #233252;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --violet: #a78bfa;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+    .deck {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 24px 80px;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      background: rgba(7, 11, 20, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      backdrop-filter: blur(8px);
+    }
+    .toolbar button {
+      background: #17233d;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .toolbar button:hover { border-color: var(--cyan); color: var(--cyan); }
+    .slide {
+      display: none;
+      min-height: 76vh;
+      padding: 34px 40px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    }
+    .slide.active { display: block; }
+    .slide-kicker {
+      color: var(--cyan);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 14px; color: #f8fafc; }
+    h2 { font-size: 1.65rem; margin: 0 0 18px; color: #f8fafc; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+    h3 { color: var(--cyan); font-size: 1.05rem; margin: 14px 0 6px; }
+    p, li { font-size: 1.02rem; line-height: 1.55; color: var(--text); }
+    .muted { color: var(--muted); }
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .box {
+      background: #0b1222;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.94rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #0b1222; color: var(--cyan); }
+    .tag-ok { color: var(--emerald); font-weight: 700; }
+    .tag-warn { color: var(--amber); font-weight: 700; }
+    .tag-bad { color: var(--rose); font-weight: 700; }
+    img.fig {
+      width: 100%;
+      max-height: 500px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #050811;
+      margin-top: 10px;
+    }
+    code { background: #070c17; padding: 2px 6px; border-radius: 4px; color: var(--cyan); font-size: 0.92em; }
+    @media print {
+      .toolbar { display: none; }
+      .slide { display: block !important; page-break-after: always; margin-bottom: 24px; min-height: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <div class="toolbar">
+      <div><strong>Constellation Vision</strong> &middot; <span id="counter" class="muted">Slide 1 / 15</span></div>
+      <div>
+        <button onclick="prev()">&larr; Prev</button>
+        <button onclick="next()">Next &rarr;</button>
+      </div>
+    </div>
+
+    <section class="slide active">
+      <div class="slide-kicker">Slide 1 &middot; Capstone Defense</div>
+      <h1>Fully Local Vision-Based Constellation Detection and Recognition</h1>
+      <p class="muted">Using Computer Vision, Geometric Pattern Matching, and Lightweight Machine Learning</p>
+      <div class="grid3" style="margin-top: 26px;">
+        <div class="box"><h3>100% Local &amp; Offline</h3><p>Executed on Windows 11 CPU (Core i3-8130U, 8 GB RAM, zero CUDA) per <code>ADR-017</code>.</p></div>
+        <div class="box"><h3>Sensor-Free</h3><p>Pure optical recognition; zero GPS, compass, gyroscope, or clock metadata per <code>ADR-001</code>.</p></div>
+        <div class="box"><h3>10 Target Constellations</h3><p><code>Ori</code>, <code>UMa</code>, <code>UMi</code>, <code>Cas</code>, <code>Cyg</code>, <code>Lyr</code>, <code>Aql</code>, <code>Sco</code>, <code>Leo</code>, <code>Tau</code> (Hipparcos + Stellarium).</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 2 &middot; Problem Statement</div>
+      <h2>Problem Statement</h2>
+      <ul>
+        <li>Sensor-based stargazing apps rely on GPS, compass, and ephemeris metadata rather than image content.</li>
+        <li>Sensorless astrophotographs, archived cutouts, and EXIF-stripped uploads require purely visual pattern recognition.</li>
+        <li>Legacy repository bottlenecks identified during auditing:
+          <ul>
+            <li>Saturated guide-star loss from global component pruning and Top-Hat core hollowing.</li>
+            <li>Scale-broken fixed pixel-distance matching (<code>225 px</code> / <code>140 px</code>).</li>
+            <li>Baseline triangle matching suffered from small-constellation bias (<strong>20% Top-1</strong> wide-field, <strong>75% FPR</strong> on unrelated star fields).</li>
+          </ul>
+        </li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 3 &middot; Motivation</div>
+      <h2>Motivation &amp; Engineering Principles</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Scientific Integrity (<code>ADR-008</code>)</h3>
+          <p>Strict separation between detector predictions and Gaia DR3 astrometric ground truth; zero fabricated coordinates, checkpoints, or fake metrics.</p>
+        </div>
+        <div class="box">
+          <h3>Transparent Local Deployment</h3>
+          <p>Runs offline on modest dual-core CPU hardware while surfacing preprocessing stages, geometric residuals (px), <code>log10(NFA)</code>, and rejection rationales.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 4 &middot; Objectives</div>
+      <h2>Research Objectives (<code>RO1–RO6</code>)</h2>
+      <table>
+        <tr><th>ID</th><th>Objective</th><th>Status</th></tr>
+        <tr><td>RO1</td><td>Preserve &amp; benchmark Phase 1 baselines (<code>CV1–CV3</code>)</td><td class="tag-ok">Achieved</td></tr>
+        <tr><td>RO2</td><td>Develop improved classical CV detector (<code>CV4_AdaptiveHybridStarDetector</code>)</td><td class="tag-ok">Achieved</td></tr>
+        <tr><td>RO3</td><td>Build invariant descriptors &amp; offline 10-constellation reference catalogue</td><td class="tag-ok">Achieved</td></tr>
+        <tr><td>RO4</td><td>Implement geometric constellation recognition &amp; false-positive rejection</td><td class="tag-ok">Achieved</td></tr>
+        <tr><td>RO5</td><td>Investigate CPU-feasible PyTorch ML (<code>StarCenterUNetMini</code>)</td><td class="tag-warn">Implemented, Training Pending</td></tr>
+        <tr><td>RO6</td><td>Deliver offline Streamlit dashboard &amp; export suite (<code>app.py</code>)</td><td class="tag-ok">Achieved</td></tr>
+      </table>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 5 &middot; Research Questions</div>
+      <h2>Research Questions (<code>RQ1–RQ4</code>)</h2>
+      <ul>
+        <li><strong>RQ1 (Detection):</strong> How accurately do <code>CV1–CV4</code> localize stars against Gaia DR3 ground truth across background and brightness variations?</li>
+        <li><strong>RQ2 (Recognition):</strong> Do invariant triangles + proper 2D similarity (<code>det(R)=+1</code>) + Poisson NFA improve recognition while suppressing unrelated-field false positives?</li>
+        <li><strong>RQ3 (CPU ML &amp; Fusion):</strong> Is compact PyTorch practical on a 2-core CPU, and how does spatial-NMS hybrid fusion compare to <code>CV4</code>?</li>
+        <li><strong>RQ4 (Generalization):</strong> What generalization gaps remain between synthetic tests, ZTF cutouts, and wide-field astrophotography?</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 6 &middot; Baseline Comparison</div>
+      <h2>Existing Approaches &amp; Limitations</h2>
+      <table>
+        <tr><th>Method</th><th>ZTF F1</th><th>ZTF RMSE</th><th>Key Limitation</th></tr>
+        <tr><td><code>CV1</code> (<code>global_threshold</code>)</td><td>0.3156</td><td>2.158 px</td><td>Drops bright saturated stars; poor centroid precision.</td></tr>
+        <tr><td><code>CV2_AdaptiveTopHat</code></td><td>0.3214</td><td>1.469 px</td><td>Low recall (<code>0.2168</code>); hollows saturated star cores.</td></tr>
+        <tr><td><code>CV3_MultiScaleDoG</code></td><td>0.2861</td><td>0.571 px</td><td>Low recall (<code>0.2168</code>) and slow CPU DoG pyramid (<code>3.47 s</code>).</td></tr>
+        <tr><td>Baseline Matcher</td><td>—</td><td>—</td><td>Small-constellation bias &amp; no NFA -> <code>1/5</code> wide-field, <code>3/4</code> ZTF FPR.</td></tr>
+      </table>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 7 &middot; Architecture</div>
+      <h2>End-to-End Local System Architecture</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Processing &amp; Detection</h3>
+          <p><code>image/validation.py</code> (JPG/PNG/TIFF) &rarr; <code>preprocessing.py</code> (8 stages retained) &rarr; <code>runner.py</code> dispatch (<code>CV1–CV4</code>, safe <code>dl</code>, spatial-NMS <code>hybrid</code>) with explicit working (800 px) vs. native scaling.</p>
+        </div>
+        <div class="box">
+          <h3>Catalogue, Matching &amp; UI</h3>
+          <p><code>catalog/loader.py</code> (Hipparcos <code>I/239</code> J2000.0 + Stellarium <code>modern</code>) &rarr; <code>recognition/matcher.py</code> (triangles + Umeyama + Poisson NFA) &rarr; <code>app.py</code> Streamlit dashboard &amp; exports.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 8 &middot; Classical Computer Vision</div>
+      <h2><code>CV4_AdaptiveHybridStarDetector</code></h2>
+      <ul>
+        <li>Canonical <code>float32 [0, 1]</code> normalization &amp; sigma-clipped MAD mesh background estimation.</li>
+        <li><strong>Branch A:</strong> Saturated guide-star halo centroid recovery (preserves bright anchor stars).</li>
+        <li><strong>Branch B:</strong> Noise-normalized multi-scale DoG + <strong>Option 1A saddle-bridge guard</strong> (<code>center_3x3_max / patch_max &lt; 0.60</code>).</li>
+        <li>Unified heuristic <code>aperture_snr</code> ranking + overlap-aware symmetric adaptive NMS (<code>max_candidates=500</code>).</li>
+        <li>Held-out ZTF result: <span class="tag-ok">F1 = 0.4882</span>, <span class="tag-ok">Recall = 0.6084</span>, <span class="tag-ok">RMSE = 0.388 px</span>.</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 9 &middot; PyTorch Deep Learning</div>
+      <h2>PyTorch Architecture &amp; Honest Checkpoint Status</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Implemented Infrastructure</h3>
+          <ul>
+            <li><code>StarCenterUNetMini</code> (<strong>487,747</strong> parameters, <code>1.86 MiB</code>).</li>
+            <li>Focal + L1 <code>StarCenterLoss</code> for center heatmaps + offsets.</li>
+            <li><code>StarHeatmapDataset</code> on disjoint ZTF/Gaia DR3 splits (chirality-safe 90&deg; rotations only).</li>
+            <li><code>get_dl_checkpoint_status</code> validates SHA-256 &amp; state dicts strictly.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Experimental Status</h3>
+          <p class="tag-warn">Implemented &amp; Unit-Verified — Experimentally Pending</p>
+          <p>Earlier local CPU run <code>dl_cpu_unetmini_ds01_s42_v1</code> reached epoch <code>11/40</code> (<code>best_val_loss=1.5750</code>) before interruption. No completed checkpoint is shipped; <code>dl</code> mode honestly reports unavailable at runtime.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 10 &middot; Geometric Recognition</div>
+      <h2>Blind Constellation Recognition &amp; NFA Rejection</h2>
+      <ul>
+        <li><strong>Bright-First Seeding:</strong> Top <code>10</code> brightest catalog stars per constellation prevent hypothesis budget exhaustion on large targets (<code>Ori</code>, <code>UMa</code>).</li>
+        <li><strong>Two-Stage Umeyama Registration:</strong> Coarse match (<code>&le;18 px</code>) refined over up to <code>60</code> bright detections at crisp <code>2.5–8.0 px</code> fine tolerance with <code>det(R) = +1</code> (mirror flips rejected).</li>
+        <li><strong>Chance-Alignment Rejection:</strong> Poisson hit probability <code>p_chance</code> &rarr; <code>log10(NFA) &le; -0.15</code>, <code>rms &le; 5.0 px</code>, <code>norm_rms &le; 0.020</code>, plus soft photometric rank weight.</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 11 &middot; Live Streamlit Frontend</div>
+      <h2>Streamlit Observatory Frontend &amp; Live UI Verification</h2>
+      <div class="grid2">
+        <img class="fig" src="../screenshots/02_streamlit_orion_constellation_overlay.png" alt="Live Streamlit Orion Overlay" />
+        <img class="fig" src="../screenshots/03_streamlit_ursa_minor_recognition.png" alt="Live Streamlit Ursa Minor Recognition" />
+      </div>
+      <p class="muted" style="margin-top: 10px;">Verified live via CDP (<code>venv\Scripts\streamlit.exe run app.py</code>) across Overview, Preprocessing Lab, Star Detection, Constellation Overlay, Recognition, Honest DL Status (<code>04_streamlit_dl_unavailable.png</code>), Exports, and Upload Image.</p>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 12 &middot; Measured Results</div>
+      <h2>Experimental Benchmark Results</h2>
+      <div class="grid2">
+        <img class="fig" src="../experimental_results/figures/fig1_detector_ztf_comparison.png" alt="ZTF Detector Benchmark" />
+        <img class="fig" src="../experimental_results/figures/fig2_recognition_before_after.png" alt="Recognition Before vs After" />
+      </div>
+      <p style="margin-top: 10px;">Wide-field Top-1: <strong>1/5 (20%) &rarr; 4/5 (80%)</strong> &middot; Unrelated ZTF FPR: <strong>3/4 (75%) &rarr; 0/4 (CV4) / 1/4 (Hybrid)</strong> &middot; <code>CV4</code> ZTF F1: <strong>0.4882</strong> (<code>0.388 px</code> RMSE) vs. <code>Hybrid</code> F1: <strong>0.4906</strong> (<code>0.706 px</code> RMSE) &middot; CPU latency: <strong>~4.6–5.1 s</strong>.</p>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 13 &middot; Limitations</div>
+      <h2>Limitations &amp; Scientific Caveats</h2>
+      <div class="grid2">
+        <div>
+          <ul>
+            <li>Only <strong>5</strong> wide-field images and <strong>4</strong> unrelated ZTF fields evaluated; 80% is <strong>not</strong> a broad real-world guarantee.</li>
+            <li>Synthetic robustness (<strong>100%</strong> rot/scale/noise/blur/contrast; <strong>60%</strong> 65% crop) does <strong>not</strong> establish real-camera generalization.</li>
+            <li><code>cygnus_heic0720c.jpg</code> exceeds strict <code>5.0 px</code> similarity residual bounds (<code>no_match</code>).</li>
+            <li><code>dl</code> lacks a completed trained checkpoint; E2E CPU latency is ~4.6–5.1 s.</li>
+          </ul>
+        </div>
+        <img class="fig" src="../experimental_results/figures/fig3_synthetic_robustness.png" alt="Synthetic Robustness" />
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 14 &middot; Conclusion</div>
+      <h2>Conclusion</h2>
+      <ul>
+        <li>Delivered a complete, 100% local, sensor-free star detection and geometric constellation recognition system tailored for CPU execution.</li>
+        <li>Eliminated narrow-field clutter false positives (<code>0/4</code> FPR on standalone CV) while quadrupling wide-field Top-1 accuracy (<code>20% &rarr; 80%</code>) and preserving honest rejection when evidence fails.</li>
+        <li>All software verified cleanly: <strong>291 passed</strong> in <code>pytest</code>, <strong>0</strong> Ruff errors, frozen Phase 1 baselines untouched, and SHA-256 catalogue provenance intact.</li>
+      </ul>
+    </section>
+
+    <section class="slide">
+      <div class="slide-kicker">Slide 15 &middot; Future Work &amp; References</div>
+      <h2>Future Work &amp; References</h2>
+      <div class="grid2">
+        <div class="box">
+          <h3>Future Work</h3>
+          <ul>
+            <li>Curate plate-solved multi-camera wide-field benchmarks across all 10 constellations.</li>
+            <li>Add tangential radial-distortion refinement for wide-angle plates (<code>Cygnus</code>).</li>
+            <li>Complete full 40-epoch CPU training of <code>StarCenterUNetMini</code> for <code>RO5</code> evaluation.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Primary References</h3>
+          <ul style="font-size: 0.9rem;">
+            <li>Bertin &amp; Arnouts (1996), <em>SExtractor</em>, A&amp;A Suppl. 117.</li>
+            <li>Stetson (1987), <em>DAOPHOT</em>, PASP 99; Umeyama (1991), IEEE TPAMI.</li>
+            <li>Lindeberg (1998); Lowe (2004), IJCV; Ronneberger et al. (2015), U-Net.</li>
+            <li>Lang et al. (2010), <em>Astrometry.net</em>; Mortari et al. (2004), <em>Pyramid</em>.</li>
+            <li>ESA (1997) Hipparcos <code>I/239</code>; Stellarium modern sky culture.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+    function show(n) {
+      idx = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.getElementById('counter').textContent = `Slide ${idx + 1} / ${slides.length}`;
+    }
+    function next() { show(idx + 1); }
+    function prev() { show(idx - 1); }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') next();
+      if (e.key === 'ArrowLeft') prev();
+    });
+  </script>
+</body>
+</html>

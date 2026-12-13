@@ -1,89 +1,112 @@
-# Vision-Based Constellation Detection and Recognition
+# Fully Local Vision-Based Constellation Detection and Recognition
 
-A research project for detecting stars in night-sky images and, in later phases, recognizing constellation patterns from visual evidence. The project does not use GPS, compass, gyroscope, or other device sensors to identify a constellation.
+A **100% local, offline, sensor-free** computer-vision research project and interactive workbench (**Constellation Vision**) for detecting stars in night-sky photographs and recognizing constellation patterns using classical computer vision, geometric pattern matching, an offline Hipparcos/Stellarium reference catalogue, and optional feasibility-gated PyTorch CPU deep learning. All execution runs locally on Windows CPU hardware (verified on Intel Core i3-8130U @ `2.20 GHz`, `8 GB` RAM, zero CUDA) without cloud services, runtime APIs, or device sensors (GPS, compass, gyroscope, clock ephemeris).
 
-## Project status
+## Implementation & Validation Status
 
-**Phase 1 is complete. Phase 2, PyTorch-based star detection, has not started.**
+| Capability | Status | Verified Summary / Notes |
+|---|---|---|
+| Phase 1 Traditional CV Baselines (`CV1`, `CV2`, `CV3`), NMS, SNR, CSV Export | **Implemented & Validated (Frozen)** | Preserved baseline (`ADR-005`), verified unchanged vs. `8132271` |
+| Improved Classical Star Detector (`CV4_AdaptiveHybridStarDetector`) | **Implemented & Validated** | Sigma-clipped MAD mesh + saturated halo recovery + DoG saddle guard + adaptive NMS (`0.4882` F1, `0.388 px` RMSE on `ds01-v1.0` test split) |
+| Hybrid Multi-Detector Fusion (`detection/hybrid.py`) | **Implemented & Validated** | Spatial `cKDTree` matching + consensus ranking + NMS (`0.4906` F1, `0.706 px` RMSE on `ds01-v1.0` test split) |
+| Offline Reference Catalogue (10 Initial Target Constellations) | **Implemented & Validated** | Bundled `reference_constellations_v1.json` from Hipparcos `I/239` (J2000.0) + Stellarium `modern` (`SHA-256` verified): `Ori`, `UMa`, `UMi`, `Cas`, `Cyg`, `Lyr`, `Aql`, `Sco`, `Leo`, `Tau` |
+| Invariant Geometric Recognition & Poisson NFA Rejection (`recognition/`) | **Implemented & Validated** | Triangle invariants, proper Umeyama (`det(R)=+1`), visible-in-frame partial matching & NFA rejection (`4/5` wide-field Top-1, `0/4` `CV4` unrelated ZTF FPR) |
+| CPU Benchmarking, Robustness & Reproducible Logging (`benchmarking.py`) | **Implemented & Validated** | `psutil`, `tracemalloc`, `time.perf_counter`, controlled perturbation suite |
+| Local Offline Streamlit Observatory App (`app.py`) | **Implemented & Verified** | Launches via `venv\Scripts\streamlit.exe run app.py` with CSV/JSON/PNG/Markdown exports |
+| Optional Lightweight PyTorch CPU (`StarCenterUNetMini`) | **Implemented, Experimentally Pending** | `487,747` params; unit/smoke-verified, full 40-epoch training not yet completed (`dl` mode honestly reports `Unavailable` without a verified checkpoint) |
+| Expanded Wide-Field Multi-Camera Dataset & Full DL Training | **Next Milestone (Planned)** | Target future expansion across diverse cameras and completed local CPU training |
 
-The completed Phase 1 implementation is the traditional computer-vision baseline. It must remain available for comparison with future models. Constellation recognition, hybrid integration, and the local upload application are planned for later phases and are not implemented yet.
+> **Scientific Integrity Policy (`ADR-008`):** Unannotated outreach sample images (`data/raw/*.jpg`) are strictly qualitative/recognition diagnostics and are never used as star ground truth. Supervised detection Precision/Recall/F1/RMSE are measured exclusively against independently verified Gaia DR3 astrometry (`ds01-v1.0`).
 
-## Phase 1 baseline
+---
 
-The reusable Python package provides:
-
-- Image loading, validation, grayscale conversion, and Gaussian smoothing.
-- Global-threshold, adaptive top-hat, and multi-scale Difference-of-Gaussians star detectors.
-- Non-maximum suppression and star coordinate extraction.
-- Detector comparison, signal-to-noise diagnostics, runtime measurements, CSV prediction export, and visualization overlays.
-- Unit tests for the image, detection, evaluation, export, and visualization code.
-
-The demo compares detector outputs. The downloaded sample images do not include verified star-level annotations, so the project does **not** report detection precision, recall, or F1 yet. CSV files contain predictions only; they are not ground truth.
-
-## Repository layout
+## Repository Layout
 
 ```text
-notebooks/
-  phase1_traditional_cv_demo.ipynb  # Runs the Phase 1 detector comparison
-scripts/
-  download_phase1_samples.py        # Optional ESA/Hubble sample downloader
+app.py                                    # Local offline Streamlit observatory UI
+pyproject.toml                            # Package metadata & optional extras ([dev,dl,ml,app,all])
+requirements.txt / requirements-local-cpu.txt / requirements-local-cpu.lock.txt
+constellation-vision/
+  config/                                 # default_config.json, catalog_config.json, samples_manifest.json
+  frontend/                               # Modular sidebar, panels, styles, config loader & exports
 src/constellation_detection/
-  config.py                         # Configurable project, data, and output paths
-  image/                            # Image loading and preprocessing
-  detection/                        # Shared NMS and traditional detectors
-  evaluation/                       # Detector comparison and prediction exports
-  visualization/                    # Diagnostic overlays
-tests/                              # Automated tests
+  catalog/                                # Bundled 10-constellation Hipparcos+Stellarium catalogue & loader
+  datasets/                               # FITS WCS projection, annotation validator & split-leakage audit
+  detection/                              # Frozen Phase 1 CV, CV4 hybrid, safe CPU DL wrapper & fusion
+  evaluation/                             # Hungarian GT matching, benchmarking & perturbation suite
+  image/                                  # Format/bounds validation & configurable preprocessing pipeline
+  pipeline/                               # Streamlit-independent run_analysis(...) orchestrator
+  recognition/                            # Triangle descriptors, Umeyama similarity & Poisson NFA matcher
+  runtime/ & artifacts/                   # Deterministic seeding, CPU probes & SHA-256 artifact manager
+  training/                               # PyTorch StarCenterUNetMini Focal+L1 training engine
+  visualization/                          # Headless diagnostic & constellation overlays
+scripts/                                  # Sample/dataset builders, DL training, ablation & figure scripts
+tests/                                    # 291 automated unit, integration & frontend smoke tests
+notebooks/                                # Preserved Phase 1 demo & local CPU Phase 2 notebook
+docs/                                     # Governance ADRs (context/), audits (research/) & technical docs
+deliverables/                             # Final capstone report, 15-slide deck, figures, screenshots & guide
 ```
 
-Datasets and generated results are local artifacts and are excluded from Git. The optional sample downloader puts images in `data/raw/`; the demo writes predictions and visualizations under `outputs/`.
+Unversioned raw imagery, ZTF FITS cutouts, and generated outputs (`/data/`, `outputs/`) are excluded via `.gitignore`.
 
-## Local setup
+---
 
-Use Python 3.10 or newer:
+## Fresh-Clone Local Setup (`venv/`)
 
-```bash
-python -m venv .venv
+Requires Python **3.10+** (verified on Windows 11 with Python `3.13.17`, Intel Core i3-8130U, `8 GB` RAM, zero CUDA):
+
+```powershell
+# 1. Create and activate local virtual environment
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+
+# 2. Install local CPU PyTorch, core CV stack, scikit-learn, Streamlit & dev tools
+python -m pip install --upgrade pip
+python -m pip install -r requirements-local-cpu.txt
+
+# 3. Optional: acquire local sample images and build the verified ZTF+Gaia DR3 pilot dataset
+venv\Scripts\python.exe scripts\download_phase1_samples.py
+venv\Scripts\python.exe scripts\prepare_phase2_pilot_dataset.py
 ```
 
-Activate the environment, then install the package and development tools:
+*(Note: The bundled 10-constellation offline reference catalogue at [reference_constellations_v1.json](src/constellation_detection/catalog/data/reference_constellations_v1.json) is already tracked in Git so `load_offline_catalog()` works immediately after cloning. You can rebuild it from raw Hipparcos/Stellarium sources anytime via `scripts/build_offline_catalog.py`.)*
 
-```bash
-# Windows PowerShell
-.\.venv\Scripts\Activate.ps1
+---
 
-# macOS / Linux
-source .venv/bin/activate
+## Launching the Local Application & Running Verification
 
-python -m pip install -e ".[dev]"
+```powershell
+# Start the local dark-mode Streamlit dashboard (http://localhost:8501)
+venv\Scripts\streamlit.exe run app.py
+
+# Run full automated test suite (291 tests) & Ruff lint
+venv\Scripts\python.exe -m pytest -q
+venv\Scripts\ruff.exe check .
+
+# Run end-to-end generalization & robustness benchmark and regenerate report figures
+venv\Scripts\python.exe scripts\benchmark_recognition_generalization.py
+venv\Scripts\python.exe scripts\generate_capstone_figures.py
+
+# Optional: run local CPU PyTorch training on ds01-v1.0
+venv\Scripts\python.exe scripts\train_dl_detector.py --epochs 40
 ```
 
-To prepare the optional sample images:
+---
 
-```bash
-python scripts/download_phase1_samples.py
-```
+## Capstone Deliverables & Documentation
 
-Open `notebooks/phase1_traditional_cv_demo.ipynb` from the repository root to run the detector comparison. If no sample images are present, the notebook uses a seeded synthetic starfield for a demonstration; this synthetic image is not ground truth and must not be used to claim real-image detection accuracy.
+- **Deliverables Index:** [deliverables/README.md](deliverables/README.md)
+- **Complete 7-Chapter Academic Report:** [CONSTELLATION_VISION_FINAL_REPORT.md](deliverables/report/CONSTELLATION_VISION_FINAL_REPORT.md)
+- **15-Slide Presentation:** [Markdown](deliverables/presentation/CONSTELLATION_VISION_PRESENTATION.md) | [Interactive HTML](deliverables/presentation/constellation_vision_presentation.html)
+- **Reproducibility & Demo Guide:** [REPRODUCIBILITY_AND_DEMO_GUIDE.md](deliverables/demonstration/REPRODUCIBILITY_AND_DEMO_GUIDE.md)
+- **Technical Docs:** [Architecture](docs/architecture.md) · [Methodology](docs/methodology.md) · [Datasets](docs/datasets.md) · [Experiments](docs/experiments.md) · [Limitations](docs/limitations.md) · [Environment](docs/ENVIRONMENT.md)
 
-Run the local checks with:
+## Next Planned Development Phase
 
-```bash
-python -m pytest
-python -m ruff check .
-```
+Once this baseline release is archived on GitHub, the next planned phase focuses on:
+1. Expanding verified wide-field annotated datasets across all 10 target constellations and multiple consumer/DSLR optics.
+2. Completing full local CPU/GPU training and held-out benchmark evaluation of `StarCenterUNetMini` (`RO5`) against `CV4`.
 
-## Google Colab
+## Historical / Deprecated Cloud Notes
 
-`requirements-colab.txt` installs the local package without replacing Colab's preinstalled PyTorch/CUDA stack.
-
-For Phase 2, install the optional PyTorch development dependencies locally with `python -m pip install -e ".[dl,dev]"`, or use the Colab setup above.
-
-## Research rules
-
-- Keep Phase 1 detector behavior and results as the comparison baseline.
-- Keep detector/model predictions separate from independently verified annotations.
-- Do not fabricate labels or use predictions as ground truth.
-- Record experiment settings and random seeds; keep training, validation, and test data separated.
-- Use PyTorch for new deep-learning work. TensorFlow/Keras comparisons are out of scope.
-- Recognition and constellation matching are future work; detector outputs alone do not identify a constellation.
+Under `ADR-017`, Google Colab, cloud GPU training, Google Drive dependencies, cloud storage, and hosted inference are excluded from active execution. Legacy `requirements-colab.txt` and `docs/LOCAL_COLAB_WORKFLOW.md` remain archived strictly as historical references.

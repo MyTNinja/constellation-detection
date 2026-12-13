@@ -2,15 +2,26 @@
 
 from __future__ import annotations
 
+import os
+import pickle
 import time
+import zipfile
+from pathlib import Path
 from typing import Any
 
 import numpy as np
 
+from constellation_detection.artifacts import compute_sha256, load_weights_artifact
 from constellation_detection.datasets.star_dataset import normalize_starfield_image
+from constellation_detection.detection.dl.registry import MODEL_REGISTRY, build_model
 from constellation_detection.detection.nms import fast_nms_stars
 
-__all__ = ["detect_stars_dl", "extract_peaks_from_heatmap"]
+__all__ = [
+    "detect_stars_dl",
+    "detect_stars_dl_safe",
+    "extract_peaks_from_heatmap",
+    "get_dl_checkpoint_status",
+]
 
 
 def extract_peaks_from_heatmap(
@@ -151,4 +162,206 @@ def detect_stars_dl(
         "preprocessed": preprocessed,
         "mask": mask,
         "latency_ms": float(latency_ms),
+    }
+
+
+def get_dl_checkpoint_status(
+    checkpoint_path: str | os.PathLike[str] | None,
+) -> dict[str, Any]:
+    """Inspect and validate a local PyTorch star-detector weights artifact on CPU.
+
+    Never fabricates weights or returns ``available=True`` for missing, corrupt,
+    or architecture-mismatched checkpoints.
+
+    Args:
+        checkpoint_path: Path to a weights artifact saved by
+            :meth:`RunArtifactManager.save_weights_artifact`, or ``None``.
+
+    Returns:
+        Status dictionary with keys ``available``, ``checkpoint_path``,
+        ``model_name``, ``reason``, ``verified_sha256``, ``num_parameters``,
+        ``size_bytes``, and ``device`` (always ``"cpu"``).
+    """
+    default_model_name = "star_center_unet_mini"
+    if checkpoint_path is None or not str(checkpoint_path).strip():
+        return {
+            "available": False,
+            "checkpoint_path": None,
+            "model_name": default_model_name,
+            "reason": "No trained PyTorch checkpoint path provided.",
+            "verified_sha256": None,
+            "num_parameters": None,
+            "size_bytes": None,
+            "device": "cpu",
+        }
+
+    path = Path(checkpoint_path).expanduser()
+    if not path.is_file():
+        return {
+            "available": False,
+            "checkpoint_path": str(path),
+            "model_name": default_model_name,
+            "reason": f"PyTorch checkpoint file not found: {path}",
+            "verified_sha256": None,
+            "num_parameters": None,
+            "size_bytes": None,
+            "device": "cpu",
+        }
+
+    resolved = path.resolve()
+    size_bytes = int(resolved.stat().st_size)
+    sha256 = compute_sha256(resolved)
+
+    try:
+        payload = load_weights_artifact(resolved)
+    except ImportError as exc:
+        return {
+            "available": False,
+            "checkpoint_path": str(resolved),
+            "model_name": default_model_name,
+            "reason": str(exc),
+            "verified_sha256": sha256,
+            "num_parameters": None,
+            "size_bytes": size_bytes,
+            "device": "cpu",
+        }
+    except (
+        OSError,
+        RuntimeError,
+        ValueError,
+        TypeError,
+        KeyError,
+        EOFError,
+        pickle.UnpicklingError,
+        zipfile.BadZipFile,
+    ) as exc:
+        return {
+            "available": False,
+            "checkpoint_path": str(resolved),
+            "model_name": default_model_name,
+            "reason": f"Invalid or unreadable PyTorch checkpoint: {exc}",
+            "verified_sha256": sha256,
+            "num_parameters": None,
+            "size_bytes": size_bytes,
+            "device": "cpu",
+        }
+
+    model_name = str(payload.get("model_name", default_model_name)).strip()
+    if model_name not in MODEL_REGISTRY:
+        return {
+            "available": False,
+            "checkpoint_path": str(resolved),
+            "model_name": model_name or default_model_name,
+            "reason": (
+                f"Unregistered model {model_name!r} in checkpoint; "
+                f"registered models: {sorted(MODEL_REGISTRY)}."
+            ),
+            "verified_sha256": sha256,
+            "num_parameters": None,
+            "size_bytes": size_bytes,
+            "device": "cpu",
+        }
+
+    model_kwargs = payload.get("model_kwargs")
+    if not isinstance(model_kwargs, dict):
+        model_kwargs = {}
+
+    try:
+        model = build_model(model_name, model_kwargs)
+        model.load_state_dict(payload["state_dict"], strict=True)
+        num_parameters = int(sum(p.numel() for p in model.parameters()))
+    except (RuntimeError, ValueError, TypeError, KeyError) as exc:
+        return {
+            "available": False,
+            "checkpoint_path": str(resolved),
+            "model_name": model_name,
+            "reason": f"Checkpoint weights incompatible with model {model_name!r}: {exc}",
+            "verified_sha256": sha256,
+            "num_parameters": None,
+            "size_bytes": size_bytes,
+            "device": "cpu",
+        }
+
+    return {
+        "available": True,
+        "checkpoint_path": str(resolved),
+        "model_name": model_name,
+        "reason": None,
+        "verified_sha256": sha256,
+        "num_parameters": num_parameters,
+        "size_bytes": size_bytes,
+        "device": "cpu",
+    }
+
+
+def detect_stars_dl_safe(
+    image: np.ndarray,
+    checkpoint_path: str | os.PathLike[str] | None = None,
+    **kwargs: Any,
+) -> dict[str, Any]:
+    """Safely run CPU PyTorch star detection using a verified local checkpoint.
+
+    Never fabricates weights, never runs untrained random weights as a working
+    detector, and never silently falls back to traditional CV when the
+    checkpoint is missing or invalid.
+
+    Args:
+        image: Input 2D grayscale or 3-channel night-sky image in OpenCV
+            pixel coordinates ``(0, 0)`` top-left.
+        checkpoint_path: Path to a verified local weights artifact, or ``None``.
+        **kwargs: Optional inference parameters forwarded to
+            :func:`detect_stars_dl` (``tile_size``, ``tile_overlap``,
+            ``threshold``, ``min_dist_px``, ``max_candidates``,
+            ``in_channels``, ``detector_name``).
+
+    Returns:
+        Standardized safe-DL result dict with keys ``detector``, ``available``,
+        ``reason``, ``checkpoint_status``, ``stars_xyf`` (``(N, 3) float32``),
+        and ``latency_ms``.
+    """
+    detector_name = str(kwargs.get("detector_name", "dl"))
+    ckpt_status = get_dl_checkpoint_status(checkpoint_path)
+    if not ckpt_status["available"]:
+        return {
+            "detector": detector_name,
+            "available": False,
+            "reason": ckpt_status["reason"],
+            "checkpoint_status": ckpt_status,
+            "stars_xyf": np.empty((0, 3), dtype=np.float32),
+            "latency_ms": 0.0,
+        }
+
+    payload = load_weights_artifact(ckpt_status["checkpoint_path"])
+    model_name = str(payload["model_name"])
+    model_kwargs = (
+        dict(payload["model_kwargs"])
+        if isinstance(payload.get("model_kwargs"), dict)
+        else {}
+    )
+    model = build_model(model_name, model_kwargs)
+    model.load_state_dict(payload["state_dict"], strict=True)
+    model.eval()
+
+    in_channels = int(kwargs.get("in_channels", model_kwargs.get("in_channels", 1)))
+    det_res = detect_stars_dl(
+        image,
+        model,
+        device="cpu",
+        tile_size=int(kwargs.get("tile_size", 512)),
+        tile_overlap=int(kwargs.get("tile_overlap", 64)),
+        threshold=float(kwargs.get("threshold", 0.35)),
+        min_dist_px=float(kwargs.get("min_dist_px", 0.0)),
+        max_candidates=int(kwargs.get("max_candidates", 500)),
+        in_channels=in_channels,
+        detector_name=detector_name,
+    )
+    return {
+        "detector": detector_name,
+        "available": True,
+        "reason": None,
+        "checkpoint_status": ckpt_status,
+        "stars_xyf": det_res["stars_xyf"],
+        "latency_ms": float(det_res["latency_ms"]),
+        "preprocessed": det_res["preprocessed"],
+        "mask": det_res["mask"],
     }
