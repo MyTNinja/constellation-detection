@@ -13,5 +13,5 @@
 
 torch>=2.0
 torchvision>=0.15
--e .[dev]
+-e .[dev,ml,app]
 ipykernel>=7.0

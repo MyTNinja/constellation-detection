@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_dir": "data/catalogs",
+  "coordinate_frame": "ICRS_J2000",
+  "sensor_free": true,
+  "extensible": true,
+  "supports_all_88_iau": false,
+  "description": "Local offline astronomical reference catalogue configuration covering the 10 initial target constellations defined in AGENTS.md.",
+  "target_constellations": [
+    {"iau_code": "Ori", "name": "Orion"},
+    {"iau_code": "UMa", "name": "Ursa Major"},
+    {"iau_code": "UMi", "name": "Ursa Minor"},
+    {"iau_code": "Cas", "name": "Cassiopeia"},
+    {"iau_code": "Cyg", "name": "Cygnus"},
+    {"iau_code": "Lyr", "name": "Lyra"},
+    {"iau_code": "Aql", "name": "Aquila"},
+    {"iau_code": "Sco", "name": "Scorpius"},
+    {"iau_code": "Leo", "name": "Leo"},
+    {"iau_code": "Tau", "name": "Taurus"}
+  ]
+}

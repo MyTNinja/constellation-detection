@@ -1,0 +1,203 @@
+{
+  "schema_version": "1.0.0",
+  "policy": {
+    "sensor_free": true,
+    "adr_references": ["ADR-001", "ADR-008", "ADR-011", "ADR-017", "UD-008"],
+    "notes": "Paths are repository-relative POSIX strings resolved under data_dir. ESA/Hubble outreach JPEGs are copyrighted demo inputs without WCS calibration or verified star ground truth. ZTF ds01-v1.0 PNGs carry verified Gaia DR3 projected star ground truth (~0.28 deg narrow-field) and serve as calibrated star-detection GT and negative constellation-recognition tests."
+  },
+  "samples": [
+    {
+      "sample_id": "cassiopeia_opo0613c",
+      "label": "Cassiopeia (ESA/Hubble — Akira Fujii Demo)",
+      "data_relpath": "raw/cassiopeia_opo0613c.jpg",
+      "domain": "wide_field_outreach_jpeg",
+      "native_width": 770,
+      "native_height": 631,
+      "channels": 3,
+      "sha256_prefix": "3795d9c02e04750d",
+      "copyright_holder": "Akira Fujii",
+      "credit": "ESA/Hubble (Akira Fujii)",
+      "license_status": "copyrighted_outreach_demo_only",
+      "calibrated": false,
+      "ground_truth_available": false,
+      "negative_constellation_test": false,
+      "expected_constellations": ["Cas"],
+      "hazards": [
+        "milky_way_background_gradient",
+        "open_star_cluster_crowding",
+        "extended_galaxy_edge_near_x767",
+        "no_wcs_calibration"
+      ]
+    },
+    {
+      "sample_id": "cygnus_heic0720c",
+      "label": "Cygnus / Summer Triangle (ESA/Hubble — Akira Fujii Demo)",
+      "data_relpath": "raw/cygnus_heic0720c.jpg",
+      "domain": "wide_field_outreach_jpeg",
+      "native_width": 4863,
+      "native_height": 3353,
+      "channels": 3,
+      "sha256_prefix": "9fab51b924a5ce1b",
+      "copyright_holder": "Akira Fujii",
+      "credit": "ESA/Hubble (Akira Fujii)",
+      "license_status": "copyrighted_outreach_demo_only",
+      "calibrated": false,
+      "ground_truth_available": false,
+      "negative_constellation_test": false,
+      "expected_constellations": ["Cyg", "Lyr", "Aql"],
+      "hazards": [
+        "dense_milky_way_dust_and_star_clouds",
+        "multi_constellation_wide_field",
+        "high_resolution_downscale_blending",
+        "no_wcs_calibration"
+      ]
+    },
+    {
+      "sample_id": "orion_opo0205b",
+      "label": "Orion (ESA/Hubble — Akira Fujii Demo)",
+      "data_relpath": "raw/orion_opo0205b.jpg",
+      "domain": "wide_field_outreach_jpeg",
+      "native_width": 1598,
+      "native_height": 2000,
+      "channels": 3,
+      "sha256_prefix": "f18d39ca981d434a",
+      "copyright_holder": "Akira Fujii",
+      "credit": "ESA/Hubble (Akira Fujii)",
+      "license_status": "copyrighted_outreach_demo_only",
+      "calibrated": false,
+      "ground_truth_available": false,
+      "negative_constellation_test": false,
+      "expected_constellations": ["Ori"],
+      "hazards": [
+        "m42_diffuse_nebula",
+        "saturated_bright_stars_betelgeuse_rigel",
+        "burned_in_cyan_watermark_text",
+        "no_wcs_calibration"
+      ]
+    },
+    {
+      "sample_id": "ursa_major_opo0706b",
+      "label": "Ursa Major / Big Dipper Crop (ESA/Hubble — Akira Fujii Demo)",
+      "data_relpath": "raw/ursa_major_opo0706b.jpg",
+      "domain": "wide_field_outreach_jpeg",
+      "native_width": 1293,
+      "native_height": 1623,
+      "channels": 3,
+      "sha256_prefix": "5b2b3f299822fbe8",
+      "copyright_holder": "Akira Fujii",
+      "credit": "ESA/Hubble (Akira Fujii)",
+      "license_status": "copyrighted_outreach_demo_only",
+      "calibrated": false,
+      "ground_truth_available": false,
+      "negative_constellation_test": false,
+      "expected_constellations": ["UMa"],
+      "hazards": [
+        "partial_constellation_asterism_crop",
+        "close_double_mizar_alcor_blending",
+        "no_wcs_calibration"
+      ]
+    },
+    {
+      "sample_id": "ursa_minor_heic0401g",
+      "label": "Ursa Minor + Partial Ursa Major (ESA/Hubble — Akira Fujii Demo)",
+      "data_relpath": "raw/ursa_minor_heic0401g.jpg",
+      "domain": "wide_field_outreach_jpeg",
+      "native_width": 2812,
+      "native_height": 2778,
+      "channels": 3,
+      "sha256_prefix": "b14d132aa34e7938",
+      "copyright_holder": "Akira Fujii",
+      "credit": "ESA/Hubble (Akira Fujii)",
+      "license_status": "copyrighted_outreach_demo_only",
+      "calibrated": false,
+      "ground_truth_available": false,
+      "negative_constellation_test": false,
+      "expected_constellations": ["UMi", "UMa"],
+      "hazards": [
+        "multi_constellation_field",
+        "bright_polaris_saturation",
+        "no_wcs_calibration"
+      ]
+    },
+    {
+      "sample_id": "ztf_f01_ngp_f000626_zg_c12_q2",
+      "label": "ZTF Pilot Test — North Galactic Pole (Calibrated GT / Negative Constellation)",
+      "data_relpath": "raw/ztf_pilot/ztf_f01_ngp_f000626_zg_c12_q2.png",
+      "annotation_relpath": "annotations/ztf_pilot/ztf_f01_ngp_f000626_zg_c12_q2.json",
+      "dataset_version": "ds01-v1.0",
+      "split": "test",
+      "domain": "survey_fits_ztf",
+      "native_width": 611,
+      "native_height": 624,
+      "channels": 1,
+      "fov_deg_approx": 0.17,
+      "license_status": "public_ztf_gaia_dr3_pilot",
+      "calibrated": true,
+      "ground_truth_available": true,
+      "negative_constellation_test": true,
+      "expected_constellations": [],
+      "hazards": [
+        "narrow_field_0.17deg_not_constellation_scale",
+        "saturated_bright_field_stars"
+      ]
+    },
+    {
+      "sample_id": "ztf_f15_tau_f001604_zg_c12_q2",
+      "label": "ZTF Pilot Test — Taurus Subfield (Calibrated GT / Negative Constellation)",
+      "data_relpath": "raw/ztf_pilot/ztf_f15_tau_f001604_zg_c12_q2.png",
+      "annotation_relpath": "annotations/ztf_pilot/ztf_f15_tau_f001604_zg_c12_q2.json",
+      "dataset_version": "ds01-v1.0",
+      "split": "test",
+      "domain": "survey_fits_ztf",
+      "native_width": 1025,
+      "native_height": 1025,
+      "channels": 1,
+      "fov_deg_approx": 0.29,
+      "license_status": "public_ztf_gaia_dr3_pilot",
+      "calibrated": true,
+      "ground_truth_available": true,
+      "negative_constellation_test": true,
+      "expected_constellations": [],
+      "hazards": [
+        "narrow_field_0.29deg_not_constellation_scale",
+        "saturated_g2.9_star_blooming"
+      ]
+    },
+    {
+      "sample_id": "ztf_f11_peg_f000548_zg_c16_q1",
+      "label": "ZTF Pilot Test — Pegasus Field (Calibrated GT / Negative Constellation)",
+      "data_relpath": "raw/ztf_pilot/ztf_f11_peg_f000548_zg_c16_q1.png",
+      "annotation_relpath": "annotations/ztf_pilot/ztf_f11_peg_f000548_zg_c16_q1.json",
+      "dataset_version": "ds01-v1.0",
+      "split": "test",
+      "domain": "survey_fits_ztf",
+      "fov_deg_approx": 0.28,
+      "license_status": "public_ztf_gaia_dr3_pilot",
+      "calibrated": true,
+      "ground_truth_available": true,
+      "negative_constellation_test": true,
+      "expected_constellations": [],
+      "hazards": [
+        "narrow_field_not_constellation_scale"
+      ]
+    },
+    {
+      "sample_id": "ztf_f20_hya_f000364_zg_c09_q2",
+      "label": "ZTF Pilot Test — Hydra Field (Calibrated GT / Negative Constellation)",
+      "data_relpath": "raw/ztf_pilot/ztf_f20_hya_f000364_zg_c09_q2.png",
+      "annotation_relpath": "annotations/ztf_pilot/ztf_f20_hya_f000364_zg_c09_q2.json",
+      "dataset_version": "ds01-v1.0",
+      "split": "test",
+      "domain": "survey_fits_ztf",
+      "fov_deg_approx": 0.28,
+      "license_status": "public_ztf_gaia_dr3_pilot",
+      "calibrated": true,
+      "ground_truth_available": true,
+      "negative_constellation_test": true,
+      "expected_constellations": [],
+      "hazards": [
+        "narrow_field_not_constellation_scale"
+      ]
+    }
+  ]
+}

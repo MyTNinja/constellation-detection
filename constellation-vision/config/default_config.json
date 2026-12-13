@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "app_title": "Constellation Vision",
+  "execution_policy": {
+    "local_only": true,
+    "sensor_free": true,
+    "allow_online_apis": false,
+    "device": "cpu"
+  },
+  "paths": {
+    "data_dir": "data",
+    "output_dir": "outputs",
+    "catalog_dir": "data/catalogs",
+    "samples_manifest": "constellation-vision/config/samples_manifest.json",
+    "catalog_config": "constellation-vision/config/catalog_config.json"
+  },
+  "validation": {
+    "allowed_extensions": [".jpg", ".jpeg", ".png", ".tif", ".tiff"],
+    "max_file_size_bytes": 52428800,
+    "max_pixels": 40000000,
+    "min_dim_px": 16
+  },
+  "detection": {
+    "default_method": "CV4_AdaptiveHybridStarDetector",
+    "supported_methods": [
+      "CV4_AdaptiveHybridStarDetector",
+      "CV2_AdaptiveTopHat",
+      "CV3_MultiScaleDoG",
+      "global_threshold",
+      "dl",
+      "hybrid"
+    ],
+    "default_hybrid_methods": [
+      "CV4_AdaptiveHybridStarDetector",
+      "CV2_AdaptiveTopHat"
+    ]
+  },
+  "preprocessing": {
+    "target_max_dim": 800,
+    "grayscale": true,
+    "gaussian_blur_ksize": 0,
+    "gaussian_sigma": 0.0,
+    "median_ksize": 0,
+    "clahe_enabled": false,
+    "clahe_clip_limit": 2.0,
+    "clahe_tile_grid_size": [8, 8],
+    "background_subtraction": "none",
+    "background_kernel_size": 19,
+    "threshold_mode": "none",
+    "threshold_value": 127,
+    "morph_op": "none",
+    "morph_kernel_size": 3,
+    "normalize_mode": "minmax_uint8"
+  },
+  "recognition": {
+    "enabled": true,
+    "catalog_dir": "data/catalogs",
+    "allow_partial_match": true,
+    "min_matched_stars": 4,
+    "min_confidence": 0.45,
+    "max_candidates": 5,
+    "max_quad_stars": 25,
+    "match_tolerance_norm": 0.06,
+    "constellations": null
+  }
+}
