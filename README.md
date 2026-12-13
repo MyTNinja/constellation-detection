@@ -20,6 +20,34 @@ A **100% local, offline, sensor-free** computer-vision research project and inte
 
 ---
 
+## Project Showcase
+
+### 1. Live Local Streamlit Observatory UI (`app.py`)
+
+**Orion Partial Match & Stick-Figure Connection Overlay (`CV4_AdaptiveHybridStarDetector`):**
+![Live Streamlit Orion Constellation Overlay](deliverables/screenshots/02_streamlit_orion_constellation_overlay.png)
+
+**Ursa Minor Recognition Diagnostics (`full_match`, `0.82 px` RMS, `log10(NFA) = -2.83`):**
+![Live Streamlit Ursa Minor Recognition Results](deliverables/screenshots/03_streamlit_ursa_minor_recognition.png)
+
+**Honest Model Status (`dl` Mode Without a Trained Checkpoint):**
+![Live Streamlit Honest DL Unavailable Status](deliverables/screenshots/04_streamlit_dl_unavailable.png)
+
+### 2. End-to-End Recognition & Benchmark Highlights
+
+**Wide-Field Diagnostic Overlays (`Cas`, `Ori`, `UMa`, `UMi` vs. Honest `no_match` Rejection on `Cyg`):**
+![End-to-End Diagnostic Overlays](deliverables/experimental_results/figures/fig4_diagnostic_overlays.png)
+
+**Baseline vs. Upgraded Recognition (`1/5 -> 4/5` Wide-Field Top-1; `3/4 -> 0/4` `CV4` ZTF False-Positive Rate):**
+![Recognition Before vs. After](deliverables/experimental_results/figures/fig2_recognition_before_after.png)
+
+**Detector Benchmark on Held-Out `ds01-v1.0` ZTF + Gaia DR3 Test Split (`n = 4` Fields):**
+![ZTF Detector Benchmark](deliverables/experimental_results/figures/fig1_detector_ztf_comparison.png)
+
+> *Evaluation note: Only five uncalibrated wide-field sample images (`n=5`) and four held-out narrow-field ZTF test cutouts (`n=4`) were evaluated; see [Limitations](docs/limitations.md) and [Chapter 6 of the Final Report](deliverables/report/CONSTELLATION_VISION_FINAL_REPORT.md) for dataset size, synthetic-vs-real robustness, and PyTorch DL status caveats.*
+
+---
+
 ## Repository Layout
 
 ```text
