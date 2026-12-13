@@ -5,21 +5,26 @@ from __future__ import annotations
 import csv
 import io
 import json
+import os
 import sys
 from pathlib import Path
 
 import numpy as np
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 FRONTEND_PARENT = REPO_ROOT / "constellation-vision"
 if str(FRONTEND_PARENT) not in sys.path:
     sys.path.insert(0, str(FRONTEND_PARENT))
 
+from constellation_detection.detection.dl.inference import get_dl_checkpoint_status
 from constellation_detection.pipeline import run_analysis
 from frontend.config_loader import (
+    find_default_dl_checkpoint,
     get_repo_root,
     load_default_config,
     load_samples_manifest,
+    resolve_dl_checkpoint_path,
     resolve_sample_path,
 )
 from frontend.exports import (
@@ -138,3 +143,56 @@ def test_default_frontend_config_loads_bundled_catalog_on_orion() -> None:
     assert "working_input" in result["preprocessing"]["intermediates"]
     assert result["recognition"]["catalog_available"] is True
     assert result["recognition"]["status"] != "catalog_unavailable"
+
+
+def test_find_and_resolve_default_dl_checkpoint(tmp_path: Path) -> None:
+    assert find_default_dl_checkpoint(tmp_path) is None
+
+    run1_ckpt = tmp_path / "outputs" / "runs" / "run_a" / "checkpoints" / "run_a__weights_best.pt"
+    run2_ckpt = tmp_path / "outputs" / "runs" / "run_b" / "checkpoints" / "run_b__weights_best.pt"
+    run1_ckpt.parent.mkdir(parents=True, exist_ok=True)
+    run2_ckpt.parent.mkdir(parents=True, exist_ok=True)
+    run1_ckpt.write_bytes(b"old")
+    run2_ckpt.write_bytes(b"new")
+    os.utime(run1_ckpt, (1000.0, 1000.0))
+    os.utime(run2_ckpt, (2000.0, 2000.0))
+
+    assert (
+        find_default_dl_checkpoint(tmp_path)
+        == "outputs/runs/run_b/checkpoints/run_b__weights_best.pt"
+    )
+
+    preferred_ckpt = tmp_path / "models" / "star_center_unet_mini.pt"
+    preferred_ckpt.parent.mkdir(parents=True, exist_ok=True)
+    preferred_ckpt.write_bytes(b"preferred")
+    assert find_default_dl_checkpoint(tmp_path) == "models/star_center_unet_mini.pt"
+
+    assert resolve_dl_checkpoint_path(None, repo_root=tmp_path) is None
+    assert resolve_dl_checkpoint_path("", repo_root=tmp_path) is None
+    assert resolve_dl_checkpoint_path("   ", repo_root=tmp_path) is None
+    assert resolve_dl_checkpoint_path("models/star_center_unet_mini.pt", repo_root=tmp_path) == str(
+        tmp_path / "models" / "star_center_unet_mini.pt"
+    )
+    abs_path = str((tmp_path / "custom.pt").resolve())
+    assert resolve_dl_checkpoint_path(abs_path, repo_root=tmp_path) == abs_path
+
+
+def test_default_dl_checkpoint_loads_cleanly_when_present() -> None:
+    default_ckpt = find_default_dl_checkpoint(REPO_ROOT)
+    if default_ckpt is None:
+        pytest.skip("No local trained DL checkpoint installed under models/ or outputs/runs/.")
+
+    resolved = resolve_dl_checkpoint_path(default_ckpt, repo_root=REPO_ROOT)
+    assert resolved is not None
+    status = get_dl_checkpoint_status(resolved)
+    assert status["available"] is True
+
+    result = run_analysis(
+        _make_synthetic_starfield(96, 96),
+        detection_method="dl",
+        dl_checkpoint_path=resolved,
+        recognition_config={"enabled": False},
+    )
+    assert result["status"] == "ok"
+    assert result["detector_metadata"]["available"] is True
+    assert result["detector_metadata"]["checkpoint_status"]["available"] is True

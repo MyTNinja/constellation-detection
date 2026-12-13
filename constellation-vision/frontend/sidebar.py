@@ -7,7 +7,11 @@ from typing import Any
 
 import streamlit as st
 
-from frontend.config_loader import resolve_sample_path
+from frontend.config_loader import (
+    find_default_dl_checkpoint,
+    resolve_dl_checkpoint_path,
+    resolve_sample_path,
+)
 
 METHOD_DISPLAY_LABELS: dict[str, str] = {
     "CV4_AdaptiveHybridStarDetector": "CV4 — Adaptive Hybrid (Default)",
@@ -102,16 +106,25 @@ def render_sidebar(
             key="cv_detection_method",
         )
 
-        dl_checkpoint_path: str | None = None
+        default_ckpt = find_default_dl_checkpoint(repo_root)
+        dl_checkpoint_path: str | None = resolve_dl_checkpoint_path(
+            default_ckpt,
+            repo_root=repo_root,
+        )
         if detection_method in {"dl", "hybrid"}:
             ckpt_input = st.text_input(
                 "PyTorch Checkpoint Path (optional)",
-                value="",
+                value=default_ckpt or "",
                 placeholder="models/star_center_unet_mini.pt",
-                help="Leave empty if no trained local checkpoint exists.",
+                help="Auto-populated when a local trained checkpoint is present; clear to test unavailable mode.",
                 key="cv_dl_ckpt",
             ).strip()
-            dl_checkpoint_path = ckpt_input or None
+            dl_checkpoint_path = resolve_dl_checkpoint_path(
+                ckpt_input,
+                repo_root=repo_root,
+            )
+            if default_ckpt and ckpt_input == default_ckpt:
+                st.caption(f"Auto-detected local checkpoint: `{default_ckpt}`")
 
         pre_defaults = default_config.get("preprocessing", {})
         with st.expander("3. Preprocessing Settings", expanded=False):

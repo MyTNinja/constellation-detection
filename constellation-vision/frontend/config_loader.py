@@ -8,6 +8,7 @@ from typing import Any
 
 DEFAULT_CONFIG_RELPATH = Path("constellation-vision/config/default_config.json")
 SAMPLES_MANIFEST_RELPATH = Path("constellation-vision/config/samples_manifest.json")
+DEFAULT_DL_CHECKPOINT_RELPATH = Path("models/star_center_unet_mini.pt")
 
 
 def get_repo_root() -> Path:
@@ -53,3 +54,41 @@ def resolve_sample_path(
     if not base_data.is_absolute():
         base_data = root / base_data
     return (base_data / rel).resolve()
+
+
+def find_default_dl_checkpoint(repo_root: Path | None = None) -> str | None:
+    """Discover a local trained PyTorch checkpoint under ``models/`` or ``outputs/runs/``."""
+    root = repo_root if repo_root is not None else get_repo_root()
+    preferred = root / DEFAULT_DL_CHECKPOINT_RELPATH
+    if preferred.is_file():
+        return DEFAULT_DL_CHECKPOINT_RELPATH.as_posix()
+
+    runs_dir = root / "outputs" / "runs"
+    if not runs_dir.is_dir():
+        return None
+
+    candidates = [p for p in runs_dir.glob("*/checkpoints/*__weights_best.pt") if p.is_file()]
+    if not candidates:
+        return None
+
+    newest = max(candidates, key=lambda p: (p.stat().st_mtime, p.as_posix()))
+    return newest.relative_to(root).as_posix()
+
+
+def resolve_dl_checkpoint_path(
+    checkpoint_path: str | Path | None,
+    *,
+    repo_root: Path | None = None,
+) -> str | None:
+    """Resolve a user or discovered checkpoint path against ``repo_root`` if relative."""
+    if checkpoint_path is None:
+        return None
+    raw = str(checkpoint_path).strip()
+    if not raw:
+        return None
+
+    root = repo_root if repo_root is not None else get_repo_root()
+    candidate = Path(raw)
+    if not candidate.is_absolute():
+        candidate = root / candidate
+    return str(candidate)
