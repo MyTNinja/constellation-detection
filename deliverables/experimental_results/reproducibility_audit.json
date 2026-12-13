@@ -1,0 +1,81 @@
+{
+  "git_branch": "feat/constellation-vision-system",
+  "git_head_sha": "086a926a441ee96e64eead232537d7b6ec7b4323",
+  "git_head_short": "086a926",
+  "phase1_baseline_diff_empty": true,
+  "environment": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.17",
+    "torch": "2.15.0+cpu",
+    "cuda_available": false,
+    "opencv": "5.1.0",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1",
+    "skimage": "0.26.0",
+    "pandas": "3.1.1",
+    "matplotlib": "3.11.2",
+    "streamlit": "1.68.0",
+    "scikit_learn": "1.10.0",
+    "pytest": "9.2.0",
+    "ruff": "ruff 0.17.6",
+    "psutil": "7.2.2"
+  },
+  "catalog_verification": {
+    "constellation_codes": [
+      "Ori",
+      "UMa",
+      "UMi",
+      "Cas",
+      "Cyg",
+      "Lyr",
+      "Aql",
+      "Sco",
+      "Leo",
+      "Tau"
+    ],
+    "count": 10,
+    "hipparcos_sha256_match": true,
+    "stellarium_sha256_match": true,
+    "hipparcos_sha256": "18daffa865fa36302d529d6bc7d2a0890c744c6e913d57ba34fc2ce08ac99f6a",
+    "stellarium_sha256": "1f2f5ffd6c9e25a7d0dcfdbf1f756e2db03dd3b8ed4ec016a2839b09f6b0fe1e"
+  },
+  "pytorch_status": {
+    "model_class": "StarCenterUNetMini",
+    "num_parameters": 487747,
+    "trained_checkpoints_found": [
+      "outputs\\runs\\dl_cpu_unetmini_ds01_s42_v1\\checkpoints\\dl_cpu_unetmini_ds01_s42_v1__trainstate_last.pt",
+      "outputs\\runs\\dl_cpu_unetmini_ds01_s42_v1\\checkpoints\\dl_cpu_unetmini_ds01_s42_v1__weights_best.pt"
+    ],
+    "default_checkpoint_status": {
+      "available": false,
+      "checkpoint_path": null,
+      "model_name": "star_center_unet_mini",
+      "reason": "No trained PyTorch checkpoint path provided.",
+      "verified_sha256": null,
+      "num_parameters": null,
+      "size_bytes": null,
+      "device": "cpu"
+    },
+    "status_label": "Implemented and unit/smoke-verified on CPU; full training experimentally pending"
+  },
+  "repeatability_check": {
+    "orion_opo0205b.jpg": {
+      "detected_stars": 500,
+      "status": "partial_match",
+      "predicted": "Ori",
+      "matches_benchmark_predicted": true
+    },
+    "ursa_minor_heic0401g.jpg": {
+      "detected_stars": 500,
+      "status": "full_match",
+      "predicted": "UMi",
+      "matches_benchmark_predicted": true
+    },
+    "ztf_f01_ngp_f000626_zg_c12_q2": {
+      "detected_stars": 41,
+      "status": "no_match",
+      "predicted": null,
+      "matches_benchmark_predicted": true
+    }
+  }
+}
