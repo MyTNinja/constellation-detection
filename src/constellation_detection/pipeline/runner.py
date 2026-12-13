@@ -24,6 +24,7 @@ from constellation_detection.evaluation.diagnostics import compute_star_annulus_
 from constellation_detection.evaluation.matching import scale_working_stars_to_native
 from constellation_detection.image.preprocessing import (
     PreprocessingConfig,
+    _is_real_int,
     run_preprocessing_pipeline,
     to_grayscale,
 )
@@ -61,12 +62,6 @@ _DETECTOR_ALIASES: dict[str, str] = {
     "hybridfusion": "hybrid",
     "hybrid_fusion": "hybrid",
 }
-
-
-def _is_real_int(value: Any) -> bool:
-    return not isinstance(value, (bool, np.bool_)) and isinstance(
-        value, (int, np.integer)
-    )
 
 
 def _validate_max_candidates(value: Any) -> int:

@@ -54,7 +54,7 @@
   },
   "recognition": {
     "enabled": true,
-    "catalog_dir": "data/catalogs",
+    "catalog_dir": null,
     "allow_partial_match": true,
     "min_matched_stars": 4,
     "min_confidence": 0.45,

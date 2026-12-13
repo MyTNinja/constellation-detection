@@ -66,7 +66,7 @@ def test_validate_and_load_supported_file_formats(tmp_path: Path, ext: str) -> N
         ext.lower()
     ]
     assert loaded.image_format == expected_fmt
-    assert SUPPORTED_IMAGE_EXTENSIONS == frozenset({".jpg", ".jpeg", ".png", ".tif", ".tiff"})
+    assert frozenset({".jpg", ".jpeg", ".png", ".tif", ".tiff"}) == SUPPORTED_IMAGE_EXTENSIONS
 
 
 def test_validate_and_load_non_ascii_unicode_path(tmp_path: Path) -> None:

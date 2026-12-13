@@ -250,14 +250,16 @@ def test_run_analysis_active_preprocessing_drives_detector_input() -> None:
 
 
 def test_run_analysis_honest_unavailable_dl_hybrid_and_catalog(tmp_path: Path) -> None:
-    """Missing DL checkpoints, hybrid fusion, or catalog return honest unavailable statuses."""
+    """Missing DL checkpoints, hybrid fusion with unavailable DL, or missing catalog return honest statuses."""
     bgr = _make_starfield_bgr(96, 128)
     missing_ckpt = tmp_path / "missing_weights.pt"
+    missing_catalog = tmp_path / "nonexistent_catalog"
 
     dl_res = run_analysis(
         bgr,
         detection_method="dl",
         dl_checkpoint_path=missing_ckpt,
+        recognition_config=RecognitionConfig(catalog_dir=missing_catalog),
     )
     assert dl_res["status"] == "detector_unavailable"
     assert dl_res["detector_metadata"]["available"] is False
@@ -267,7 +269,19 @@ def test_run_analysis_honest_unavailable_dl_hybrid_and_catalog(tmp_path: Path) -
     assert dl_res["recognition"]["message"] == "No reliable constellation match found."
     assert dl_res["recognition"]["matched_edges"] == []
 
-    hyb_res = run_analysis(bgr, detection_method="hybrid")
+    # Default hybrid (CV4 + CV2) succeeds now that hybrid.py is implemented
+    hyb_ok = run_analysis(bgr, detection_method="hybrid")
+    assert hyb_ok["status"] == "ok"
+    assert hyb_ok["detector_metadata"]["available"] is True
+    assert hyb_ok["detections"]["count"] >= 4
+
+    # Hybrid including unavailable DL reports detector_unavailable honestly
+    hyb_res = run_analysis(
+        bgr,
+        detection_method="hybrid",
+        hybrid_methods=("CV4_AdaptiveHybridStarDetector", "dl"),
+        dl_checkpoint_path=missing_ckpt,
+    )
     assert hyb_res["status"] == "detector_unavailable"
     assert hyb_res["detector_metadata"]["available"] is False
     assert hyb_res["detections"]["count"] == 0

@@ -4,7 +4,7 @@
 # Recommended reproducible install sequence:
 #   venv\Scripts\python.exe -m pip install --upgrade pip
 #   venv\Scripts\python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
-#   venv\Scripts\python.exe -m pip install -e ".[dev]" ipykernel
+#   venv\Scripts\python.exe -m pip install -e ".[dev,ml,app]" ipykernel
 #
 # Or install directly via this manifest:
 #   venv\Scripts\python.exe -m pip install -r requirements-local-cpu.txt
